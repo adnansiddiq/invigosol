@@ -16,7 +16,7 @@ export interface Product {
   languages: string[];
   highlights: { title: string; description: string }[];
   steps: { title: string; description: string }[];
-  plans: { name: string; pkr: string; usd: string; summary: string; featured?: boolean }[];
+  plans: { name: string; badge: string; headline: string; summary: string; featured?: boolean }[];
   pricingNote: string;
   faqs: { question: string; answer: string }[];
   legal: { privacy: string; terms: string; dataDeletion: string };
@@ -27,11 +27,11 @@ export const products: Product[] = [
   {
     slug: 'bizagent',
     name: 'BizAgent',
-    tagline: 'See how your team handles every customer.',
+    tagline: 'Free Core WhatsApp Business API Software. Pay Only for AI.',
     description:
-      'WhatsApp and email monitoring for business owners. BizAgent tracks every customer your team has not answered, slow replies, complaints and hot leads, and reports to you on your own WhatsApp.',
+      'Official Meta WhatsApp Business Cloud API & AI business assistant built in Pakistan. Keep your mobile app with Meta Coexistence, run a free shared WhatsApp + Email team inbox with 0% Meta API markup, and add English, Urdu & Roman Urdu AI only when you need it.',
     longDescription:
-      'Owners of growing businesses rarely know how many customers were left without a reply yesterday. BizAgent reads the business WhatsApp number and shared email inbox alongside your team, follows every enquiry until someone answers, and sends you alerts and a daily report in a private WhatsApp chat. Your team keeps working exactly as before, and nothing is sent to a customer without your approval.',
+      'BizAgent decouples everyday WhatsApp Business and email software from AI usage. Connect your existing +92 WhatsApp Business number through Meta Coexistence (keeping your mobile app and chat history), manage customer chats and company emails in one free shared team inbox with 1-click Hide from staff privacy controls, and add an optional 24/7 AI Support Agent (trained on your website, PDFs, and price lists) alongside an owner-only AI Chief of Staff delivering morning briefings, unanswered-customer alerts, and approval-first drafting.',
     category: 'BusinessApplication',
     url: 'https://bizagent.pk',
     appUrl: 'https://app.bizagent.pk',
@@ -42,43 +42,58 @@ export const products: Product[] = [
     languages: ['Urdu', 'Roman Urdu', 'English', 'Arabic'],
     highlights: [
       {
-        title: 'Unanswered-customer alerts',
-        description: 'Every enquiry is tracked until someone replies. You hear about the ones that slip before the customer gives up.',
+        title: 'Official Meta Cloud API + Coexistence (0% Markup)',
+        description: 'Connect your existing +92 WhatsApp Business number via Meta Embedded Signup without losing your phone app or chat history, with zero BizAgent markup on Meta rates.',
       },
       {
-        title: 'Reply-time reports',
-        description: 'First-reply and follow-up times for the team as a whole, every day, without scoring individual staff.',
+        title: 'Free Unified WhatsApp + Email Team Inbox',
+        description: 'Shared team inbox, Contacts CRM, WhatsApp Templates, team roles, and iOS/Android mobile apps stay free — even if you pause AI.',
       },
       {
-        title: 'Complaints and hot leads',
-        description: 'Messages are classified automatically, and leads get a 0-100 score so the best ones are answered first.',
+        title: '24/7 Grounded AI Support Agent',
+        description: 'Trained strictly on your website, PDFs, Excel sheets, and price lists in English, Urdu, and Roman Urdu — never guesses, hands complaints straight to your team.',
       },
       {
-        title: "The owner's WhatsApp agent",
-        description:
-          'A private chat on your own WhatsApp for alerts, the daily report and questions like "which enquiries are still open?".',
+        title: 'Owner-Only AI Chief of Staff',
+        description: 'Private briefings, unanswered-customer alerts, safe email noise triage with 1-tap Undo & Lock, and approval-first drafting right inside WhatsApp.',
       },
       {
-        title: 'WhatsApp and Gmail in one view',
-        description: 'Connect the business WhatsApp number and Gmail or Google Workspace inboxes.',
+        title: 'Hide Private Chats & Skip AI Controls',
+        description: 'Keep family, bank alerts, payroll, and VIP threads hidden from staff in one click, and skip AI on chosen numbers or domains so zero credits are wasted.',
       },
       {
-        title: 'You approve before anything is sent',
-        description: 'BizAgent drafts; you approve. Automatic sending only happens for rules you explicitly set to Automatic.',
+        title: 'Approval-First Guardrails',
+        description: 'Every customer-facing Chief of Staff draft waits for your explicit OK, and an Emergency Kill-Switch pauses automated support replies in one tap.',
       },
     ],
     steps: [
-      { title: 'Connect', description: 'Link your business WhatsApp number and email inbox in one short setup call.' },
-      { title: 'Track', description: 'BizAgent reads alongside your team and follows every customer conversation.' },
-      { title: 'Report', description: 'Alerts and a daily report arrive in your private WhatsApp chat.' },
-      { title: 'Act', description: 'Ask questions, approve replies, and fix what is slipping.' },
+      { title: 'Join free', description: 'Create your free BizAgent workspace at app.bizagent.pk with no credit card required.' },
+      { title: 'Connect Meta API', description: 'Link your existing WhatsApp Business number via official Meta Coexistence and connect company email.' },
+      { title: 'Train your Brain', description: 'Scan your website or upload price lists, PDFs, and FAQs in seconds and test safely in Sandbox Explorer.' },
+      { title: 'Go live safely', description: 'Let your team run the free shared inbox while optional AI handles support and owner briefings.' },
     ],
     plans: [
-      { name: 'Starter', pkr: '2,999', usd: '19', summary: '1 WhatsApp number, 1 inbox, 2,000 messages a month' },
-      { name: 'Pro', pkr: '6,999', usd: '39', summary: '1 number, 2 inboxes, 8,000 messages, lead scoring', featured: true },
-      { name: 'Business', pkr: '12,999', usd: '69', summary: '3 numbers, 3 inboxes, 20,000 messages, priority support' },
+      {
+        name: 'Layer 1 · Core Software',
+        badge: 'Free · Never Locks',
+        headline: 'Core Software Free',
+        summary: 'Official Meta Cloud API + Coexistence, Unified WhatsApp & Business Email team inbox, CRM, Templates, Team Roles, Hide from staff, Skip AI, and mobile apps.',
+      },
+      {
+        name: 'Layer 2 · Meta API Billing',
+        badge: '0% BizAgent Markup',
+        headline: 'Direct Meta +92 Rates',
+        summary: 'Incoming messages and 24-hour service window replies follow Meta’s official policy. Outbound templates are billed directly by Meta with zero BizAgent markup.',
+        featured: true,
+      },
+      {
+        name: 'Layer 3 · On-Demand AI',
+        badge: 'Optional Upgrades',
+        headline: 'Pay Only for AI',
+        summary: 'Use AI credits strictly when your AI Support Agent or Chief of Staff works for you. Pause AI anytime without losing your free inbox or CRM.',
+      },
     ],
-    pricingNote: 'Monthly per business, no per-seat fees. Free 30-day pilot.',
+    pricingNote: 'Core WhatsApp + Email software stays free with 0% Meta API markup. Manage optional AI upgrades in PKR inside app.bizagent.pk.',
     faqs: [
       {
         question: 'Will BizAgent reply to my customers by itself?',
@@ -102,9 +117,9 @@ export const products: Product[] = [
       dataDeletion: 'https://bizagent.pk/data-deletion/',
     },
     meta: {
-      title: 'BizAgent: WhatsApp & Email Team Monitoring | InvigoSol',
+      title: 'BizAgent: Official WhatsApp Business API & AI Assistant | InvigoSol',
       description:
-        'BizAgent by InvigoSol tracks unanswered customers, slow replies, complaints and hot leads across WhatsApp and email, and reports to owners on WhatsApp.',
+        'BizAgent by InvigoSol pairs free core official Meta WhatsApp Business Cloud API & Email team inbox software (0% markup, Coexistence) with English, Urdu & Roman Urdu AI agents.',
     },
   },
 ];
