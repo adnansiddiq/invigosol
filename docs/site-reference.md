@@ -27,11 +27,13 @@
 | `/products/<slug>` | `src/pages/products/[slug].astro` | Features, how it works, pricing, FAQ, legal links |
 | `/contact` | `src/pages/contact.astro` | Formspree form + contact details |
 | `/privacy` | `src/pages/privacy.astro` | Privacy policy, including Meta Platform Data |
-| `/terms` | `src/pages/terms.astro` | Terms of service, including Meta/WhatsApp rules |
+| `/terms` | `src/pages/terms.astro` | Terms of service, including Meta/WhatsApp rules, refunds/complaints summary, and Pakistan/Lahore governing law & jurisdiction |
+| `/refund-policy` | `src/pages/refund-policy.astro` | Refund, Return & Cancellation Policy (with 7–10 business days refund turnaround; Safepay compliance) |
+| `/complaints` | `src/pages/complaints.astro` | Customer Complaint Handling Policy (channels, 24h/3–5d/7–10d SLAs, management escalation; Safepay Clause 2(c)) |
 | `/data-deletion` | `src/pages/data-deletion.astro` | Data deletion instructions (Meta requirement) |
 | `/404` | `src/pages/404.astro` | `noindex`, excluded from the sitemap |
 
-18 pages in total, all generated at build time.
+20 pages in total, all generated at build time.
 
 ## 3. Data files (single source of truth)
 

@@ -38,6 +38,8 @@ export const footerLinks = {
   legal: [
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Terms of Service', href: '/terms' },
+    { label: 'Refund & Cancellation Policy', href: '/refund-policy' },
+    { label: 'Complaint Handling', href: '/complaints' },
     { label: 'Data Deletion', href: '/data-deletion' },
   ],
 };

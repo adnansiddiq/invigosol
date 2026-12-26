@@ -1,0 +1,142 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalEntity from '../components/shared/LegalEntity.astro';
+import { company } from '../data/company';
+
+const sections = [
+  { id: 'digital-service', label: '1. Digital service & return policy' },
+  { id: 'cancellation', label: '2. Order & plan cancellation' },
+  { id: 'refunds', label: '3. Refund eligibility' },
+  { id: 'turnaround', label: '4. Refund turnaround time' },
+  { id: 'how-to-request', label: '5. How to request a refund' },
+  { id: 'complaints', label: '6. Complaint handling' },
+  { id: 'governing-law', label: '7. Governing law & jurisdiction' },
+];
+---
+
+<LegalLayout
+  title="Refund, Return & Cancellation Policy | InvigoSol"
+  heading="Refund, Return & Cancellation Policy"
+  description="How order cancellations, digital service returns, and refunds work for InvigoSol software products (including BizAgent) and consulting services, including refund processing turnaround times."
+  intro={`This policy sets out the return, refund, and order cancellation terms for digital software products (including BizAgent at bizagent.pk) and services provided by ${company.legalName}.`}
+  canonicalPath="/refund-policy"
+  sections={sections}
+>
+  <h2 id="digital-service">1. Digital service and return policy</h2>
+  <p>
+    {company.legalName} provides digital software-as-a-service (SaaS) products—including{' '}
+    <a href="/products/bizagent">BizAgent</a> (<a href="https://bizagent.pk" rel="noopener">bizagent.pk</a>)—as well as
+    custom software engineering and AI consulting services. Because we deliver digital software access and professional
+    services rather than physical merchandise, no physical goods are shipped or physically returned.
+  </p>
+  <p>
+    Paid SaaS upgrades and workspace add-ons are provisioned electronically upon payment confirmation. If you are
+    dissatisfied with a product or service or encounter a billing or delivery error, you are covered by the cancellation,
+    refund, and complaint remedies below.
+  </p>
+
+  <h2 id="cancellation">2. Order and plan cancellation policy</h2>
+  <ul>
+    <li>
+      <strong>SaaS subscriptions &amp; upgrades (BizAgent):</strong> Account owners may cancel an active paid plan at any
+      time directly from their dashboard (<strong>Settings → Billing</strong>). By default, cancellation takes effect at
+      the end of the current prepaid billing period so you retain full access until period end; you may also choose an
+      immediate downgrade back to free core software.
+    </li>
+    <li>
+      <strong>No surprise automatic renewals:</strong> We never debit your payment card or bank account automatically
+      without your explicit confirmation.
+    </li>
+    <li>
+      <strong>Pending orders:</strong> Any unpaid online checkout or bank-transfer order can be cancelled before payment is
+      completed at zero cost.
+    </li>
+    <li>
+      <strong>Consulting &amp; custom engineering projects:</strong> Cancellation terms, milestone hand-overs, and notice
+      periods for client engagements are governed by the signed Statement of Work (SOW) or service agreement.
+    </li>
+  </ul>
+
+  <h2 id="refunds">3. Refund eligibility and conditions</h2>
+  <p>We issue full refunds (in PKR for local orders processed via Safepay Pakistan or bank transfer) in the following cases:</p>
+  <ul>
+    <li>
+      <strong>Duplicate or accidental charges:</strong> When a payment is processed more than once for the same order or
+      billing cycle.
+    </li>
+    <li>
+      <strong>Failed activation or non-delivery:</strong> When payment was debited but the paid upgrade, add-on, or
+      agreed digital deliverable was not provisioned and cannot be resolved promptly by our team.
+    </li>
+    <li>
+      <strong>Verified billing errors:</strong> Any confirmed discrepancy in the billed amount or currency.
+    </li>
+    <li>
+      <strong>Unused prepaid SaaS orders (7-day window):</strong> Refund requests submitted within{' '}
+      <strong>7 calendar days</strong> of purchase where no material paid AI usage or add-on consumption has occurred.
+    </li>
+  </ul>
+  <p><strong>Non-refundable cases:</strong></p>
+  <ul>
+    <li>
+      Prepaid SaaS billing periods where paid capacity or seats have already been actively consumed beyond the 7-day
+      window (cancelling stops any future charges while preserving paid access until the end of the current period).
+    </li>
+    <li>
+      Completed and accepted milestones under a custom software or consulting Statement of Work, unless otherwise agreed
+      in writing.
+    </li>
+    <li>
+      Third-party platform fees billed directly by external providers (such as Meta WhatsApp Business Platform
+      conversation fees or cloud provider charges).
+    </li>
+  </ul>
+  <p>
+    <strong>Service dissatisfaction:</strong> If you are dissatisfied with any product or service, please contact us first
+    so our engineering and support teams can troubleshoot, adjust your setup, or review your case in good faith for a
+    credit or refund.
+  </p>
+
+  <h2 id="turnaround">4. Refund processing turnaround time</h2>
+  <ul>
+    <li>
+      <strong>Acknowledgment:</strong> Refund requests are acknowledged within <strong>24 business hours</strong>.
+    </li>
+    <li>
+      <strong>Verification &amp; approval:</strong> Our billing team reviews the order and confirms approval within{' '}
+      <strong>2 to 3 business days</strong>.
+    </li>
+    <li>
+      <strong>Refund payout turnaround:</strong> Approved refunds are processed back to the{' '}
+      <strong>original payment method</strong> (Visa, Mastercard, PayPak, Raast, or bank account via Safepay Pakistan or
+      direct bank transfer) within <strong>7 to 10 business days</strong> of approval (and no later than{' '}
+      <strong>14 business days</strong> depending on your issuing bank&apos;s settlement timeline).
+    </li>
+    <li>
+      <strong>Currency:</strong> Local orders are refunded in <strong>PKR (Pakistani Rupees)</strong>.
+    </li>
+  </ul>
+
+  <h2 id="how-to-request">5. How to request a cancellation or refund</h2>
+  <p>
+    Email <a href={`mailto:${company.email}?subject=Refund%20or%20Cancellation%20Request`}>{company.email}</a> or call/message{' '}
+    <strong>{company.phone}</strong> with your registered account email, order or invoice reference number, payment date,
+    and a brief explanation of your request.
+  </p>
+
+  <h2 id="complaints">6. Customer complaint handling</h2>
+  <p>
+    If you have a billing dispute, service grievance, or wish to escalate a refund decision, please see our{' '}
+    <a href="/complaints">Customer Complaint Handling Policy</a> for our grievance channels, SLAs, and management
+    escalation process.
+  </p>
+
+  <h2 id="governing-law">7. Governing law and jurisdiction</h2>
+  <p>
+    This Refund, Return &amp; Cancellation Policy is governed by and construed in accordance with the laws of the{' '}
+    <strong>Islamic Republic of Pakistan</strong>. Any dispute arising out of or relating to this policy shall be subject
+    to the exclusive jurisdiction of the courts of <strong>Lahore, Pakistan</strong>.
+  </p>
+
+  <LegalEntity />
+</LegalLayout>

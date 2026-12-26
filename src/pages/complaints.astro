@@ -1,0 +1,102 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalEntity from '../components/shared/LegalEntity.astro';
+import { company } from '../data/company';
+
+const sections = [
+  { id: 'scope', label: '1. Scope & commitment' },
+  { id: 'channels', label: '2. How to submit a complaint' },
+  { id: 'details', label: '3. Information to include' },
+  { id: 'timelines', label: '4. Resolution turnaround times' },
+  { id: 'escalation', label: '5. Escalation mechanism' },
+  { id: 'governing-law', label: '6. Governing law & jurisdiction' },
+];
+---
+
+<LegalLayout
+  title="Customer Complaint Handling Policy | InvigoSol"
+  heading="Customer Complaint Handling Policy"
+  description="InvigoSol's formal customer complaint and grievance handling mechanism, including support channels, acknowledgment and resolution turnaround times, and escalation procedures."
+  intro={`${company.legalName} is committed to handling every customer complaint, service issue, and payment dispute fairly, transparently, and within defined turnaround times.`}
+  canonicalPath="/complaints"
+  sections={sections}
+>
+  <h2 id="scope">1. Scope and commitment</h2>
+  <p>
+    This Customer Complaint Handling Mechanism covers all products and services operated by {company.legalName}, including{' '}
+    <a href="/products/bizagent">BizAgent</a> (<a href="https://bizagent.pk" rel="noopener">bizagent.pk</a>) and our
+    software engineering, AI, and cloud consulting services. It applies to complaints relating to service quality,
+    technical issues, account access, billing orders, online card or Raast payments, refunds, and data privacy.
+  </p>
+
+  <h2 id="channels">2. How to submit a complaint</h2>
+  <p>You can lodge a complaint through any of the following official channels (English or Urdu):</p>
+  <ul>
+    <li>
+      <strong>Email (recommended for written tracking &amp; billing disputes):</strong>{' '}
+      <a href={`mailto:${company.email}?subject=Customer%20Complaint`}>{company.email}</a> (or{' '}
+      <a href="mailto:hello@bizagent.pk?subject=Customer%20Complaint">hello@bizagent.pk</a> for BizAgent accounts)
+    </li>
+    <li>
+      <strong>Phone / WhatsApp:</strong> <strong>{company.phone}</strong> (Monday to Saturday, 9:00 AM – 6:00 PM PKT)
+    </li>
+    <li>
+      <strong>Office Address:</strong> {company.legalName}, {company.address}, {company.country}
+    </li>
+  </ul>
+
+  <h2 id="details">3. Information to include</h2>
+  <p>To help us resolve your complaint quickly, please share:</p>
+  <ul>
+    <li>Your full name, business name, and registered email address or phone number.</li>
+    <li>Your order number, invoice ID, or payment reference (if related to a payment or refund).</li>
+    <li>The date the issue occurred, a concise summary of the problem, and any supporting screenshots or receipts.</li>
+    <li>The outcome or resolution you are requesting.</li>
+  </ul>
+
+  <h2 id="timelines">4. Investigation and resolution turnaround times</h2>
+  <ul>
+    <li>
+      <strong>Step 1 — Logging &amp; Acknowledgment (within 24 business hours):</strong> Every complaint is logged with a
+      tracking reference and acknowledged in writing within <strong>24 business hours</strong>.
+    </li>
+    <li>
+      <strong>Step 2 — Standard Service &amp; Technical Resolution (3 to 5 business days):</strong> Our support and
+      engineering team investigates the matter and delivers a clear resolution within{' '}
+      <strong>3 to 5 business days</strong>.
+    </li>
+    <li>
+      <strong>Step 3 — Payment, Card &amp; Bank Disputes (7 to 10 business days):</strong> Complaints involving online
+      card, Raast, or bank-transfer payments (processed via Safepay Pakistan or partner banks) are reconciled with our
+      payment processor and resolved within <strong>7 to 10 business days</strong> (up to{' '}
+      <strong>14 business days</strong> where issuing-bank verification is required). Approved refunds follow the
+      timelines in our <a href="/refund-policy">Refund, Return &amp; Cancellation Policy</a>.
+    </li>
+  </ul>
+
+  <h2 id="escalation">5. Management escalation mechanism</h2>
+  <p>
+    If you are not satisfied with the initial response or your issue has not been resolved within the stated timeline,
+    you may escalate your complaint directly to senior management:
+  </p>
+  <ul>
+    <li>
+      Reply to your complaint thread requesting <strong>Management Escalation</strong>, or email{' '}
+      <a href={`mailto:${company.email}?subject=Escalated%20Customer%20Complaint`}>{company.email}</a> marked{' '}
+      <strong>Attention: Customer Grievance Officer, {company.legalName}</strong>.
+    </li>
+    <li>
+      Senior management reviews escalated complaints independently and provides a final written response within{' '}
+      <strong>3 business days</strong>.
+    </li>
+  </ul>
+
+  <h2 id="governing-law">6. Governing law and jurisdiction</h2>
+  <p>
+    This Customer Complaint Handling Policy and any unresolved legal dispute are governed by the laws of the{' '}
+    <strong>Islamic Republic of Pakistan</strong> and are subject to the exclusive jurisdiction of the courts of{' '}
+    <strong>Lahore, Pakistan</strong>.
+  </p>
+
+  <LegalEntity />
+</LegalLayout>

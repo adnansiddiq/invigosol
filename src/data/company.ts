@@ -19,6 +19,6 @@ export const company = {
   },
   twitterHandle: '@invigosol',
   legal: {
-    updated: '2026-12-17',
+    updated: '2026-12-26',
   },
 } as const;
