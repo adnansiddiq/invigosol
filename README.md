@@ -131,6 +131,7 @@ src/
 Detailed specifications are in the [`docs/`](docs/) directory:
 
 - **[Site Reference](docs/site-reference.md)**: start here. Pages, data files, how to add services and products, brand tokens, SEO, legal pages and Meta verification, open items, changelog
+- **[SEO Audit & Roadmap](docs/seo-audit-and-roadmap.md)**: Dec 2026 SEO/GEO audit, 3-model positioning, DNS/nginx/GSC/Bing registration log, and future SEO backlog
 - **[Site Content](docs/site-content.md)**: content summary per page, service keyword focus, SEO titles and content guidelines
 - **[Implementation Plan](docs/implementation-plan.md)**: the original v1 build plan (historical)
 

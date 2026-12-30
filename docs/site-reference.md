@@ -4,7 +4,7 @@
 > positioning, solutions & comparison guide, structured Lahore schema, trailing-slash normalization, working contact flow).
 >
 > `implementation-plan.md` is the original v1 build plan and is kept for history. `site-content.md` describes page
-> content. When code and docs disagree, the data files in `src/data/` win.
+> content. `seo-audit-and-roadmap.md` logs the Dec 2026 SEO audit, DNS/nginx fixes, GSC/Bing registration, and future SEO backlog. When code and docs disagree, the data files in `src/data/` win.
 
 ---
 
