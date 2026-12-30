@@ -7,214 +7,175 @@ import { ArrowRight } from '@lucide/astro';
 interface Props {
   id?: string;
   class?: string;
-  showCta?: boolean;
+  showGuideLink?: boolean;
 }
 
-const { id = 'compare-models', class: className, showCta = true } = Astro.props;
+const { id = 'compare-models', class: className, showGuideLink = true } = Astro.props;
 
-type Level = 'yes' | 'partial' | 'no';
-
-interface MatrixRow {
-  capability: string;
-  category: 'privacy' | 'ops' | 'cost';
-  onPrem: { level: Level; label: string };
-  managed: { level: Level; label: string };
-  bizagent: { level: Level; label: string };
-}
-
-const rows: MatrixRow[] = [
-  {
-    capability: 'AI processing stays inside your premises',
-    category: 'privacy',
-    onPrem: { level: 'yes', label: 'Yes (Local hardware)' },
-    managed: { level: 'partial', label: 'Dedicated VPC / server' },
-    bizagent: { level: 'no', label: 'Cloud SaaS' },
-  },
-  {
-    capability: 'Dedicated single-tenant database isolation',
-    category: 'privacy',
-    onPrem: { level: 'yes', label: 'Yes' },
-    managed: { level: 'yes', label: 'Yes (Zero shared DB)' },
-    bizagent: { level: 'partial', label: 'Workspace-scoped SaaS' },
-  },
-  {
-    capability: 'Role-based access (RBAC) & audit logs',
-    category: 'privacy',
-    onPrem: { level: 'yes', label: 'Yes' },
-    managed: { level: 'yes', label: 'Yes' },
-    bizagent: { level: 'partial', label: 'Team roles + Hide chats' },
-  },
-  {
-    capability: 'Human-in-the-loop approval gates',
-    category: 'ops',
-    onPrem: { level: 'yes', label: 'Yes' },
-    managed: { level: 'yes', label: 'Yes' },
-    bizagent: { level: 'yes', label: 'Yes (Chief of Staff)' },
-  },
-  {
-    capability: 'ERP, SQL, Excel & MCP tool connectors',
-    category: 'ops',
-    onPrem: { level: 'yes', label: 'Yes (Direct LAN)' },
-    managed: { level: 'yes', label: 'Yes (Secure MCP)' },
-    bizagent: { level: 'partial', label: 'Custom / via API' },
-  },
-  {
-    capability: 'WhatsApp Cloud API + shared Email inbox',
-    category: 'ops',
-    onPrem: { level: 'partial', label: 'Optional bridge' },
-    managed: { level: 'partial', label: 'Optional connector' },
-    bizagent: { level: 'yes', label: 'Built-in + Coexistence' },
-  },
-  {
-    capability: 'English, Urdu & Roman Urdu AI agents',
-    category: 'ops',
-    onPrem: { level: 'yes', label: 'Yes' },
-    managed: { level: 'yes', label: 'Yes' },
-    bizagent: { level: 'yes', label: 'Yes' },
-  },
-  {
-    capability: 'You own the hardware (zero API token bills)',
-    category: 'cost',
-    onPrem: { level: 'yes', label: 'Yes (Local open-weight)' },
-    managed: { level: 'no', label: 'Hosted by InvigoSol' },
-    bizagent: { level: 'no', label: 'SaaS usage' },
-  },
-  {
-    capability: 'Bring Your Own API Key (BYOK) with caps',
-    category: 'cost',
-    onPrem: { level: 'partial', label: 'Optional hybrid' },
-    managed: { level: 'yes', label: 'Yes (API keys only)' },
-    bizagent: { level: 'no', label: 'Built-in AI credits' },
-  },
-  {
-    capability: 'No DevOps or server maintenance needed',
-    category: 'cost',
-    onPrem: { level: 'partial', label: 'Optional AMC' },
-    managed: { level: 'yes', label: '100% managed' },
-    bizagent: { level: 'yes', label: '100% managed' },
-  },
-  {
-    capability: '0% markup on Meta WhatsApp API rates',
-    category: 'cost',
-    onPrem: { level: 'partial', label: 'If bridged' },
-    managed: { level: 'partial', label: 'If bridged' },
-    bizagent: { level: 'yes', label: 'Yes' },
-  },
-  {
-    capability: 'Typical time to go live',
-    category: 'cost',
-    onPrem: { level: 'partial', label: '4–8 weeks' },
-    managed: { level: 'partial', label: '3–6 weeks' },
-    bizagent: { level: 'yes', label: 'Same day' },
-  },
+const priorities = [
+  { id: 'local-data', label: 'Data stays in my building', scores: { onprem: 4 }, rows: ['place', 'data'] },
+  { id: 'no-servers', label: 'No servers to look after', scores: { managed: 2, biz: 2 }, rows: ['ops'] },
+  { id: 'no-token-bills', label: 'No monthly API token bills', scores: { onprem: 3 }, rows: ['cost', 'model'] },
+  { id: 'byok', label: 'Use my own API key (BYOK)', scores: { managed: 4 }, rows: ['model', 'cost'] },
+  { id: 'erp', label: 'Connect to ERP / Excel / SQL', scores: { onprem: 2, managed: 2 }, rows: ['tools'] },
+  { id: 'whatsapp', label: 'Start fast on WhatsApp', scores: { biz: 3 }, rows: ['tools'] },
+  { id: 'ready-now', label: 'Ready to use today (not custom)', scores: { biz: 3 }, rows: ['place'] },
 ];
 
-const filters = [
-  { id: 'all', label: 'All capabilities' },
-  { id: 'privacy', label: 'Privacy & isolation' },
-  { id: 'ops', label: 'Operations & tools' },
-  { id: 'cost', label: 'Cost & ownership' },
-] as const;
-
-function dotClass(level: Level): string {
-  if (level === 'yes') return 'bg-primary-500 shadow-[0_0_8px_rgba(245,120,15,0.65)]';
-  if (level === 'partial') return 'bg-accent-400';
-  return 'bg-neutral-500';
-}
+const rows = [
+  {
+    id: 'place',
+    factor: 'Where it runs',
+    onprem: 'Your office / warehouse server or private VPC',
+    managed: 'Dedicated single-tenant stack hosted by InvigoSol',
+    biz: 'Ready-to-use cloud SaaS (bizagent.pk)',
+  },
+  {
+    id: 'ops',
+    factor: 'Who runs servers',
+    onprem: 'You own hardware; we install (+ optional AMC)',
+    managed: 'InvigoSol handles updates, backups & monitoring',
+    biz: 'InvigoSol (zero IT setup)',
+  },
+  {
+    id: 'model',
+    factor: 'AI models',
+    onprem: 'Local open-weight LLMs (vLLM, Ollama, MLX)',
+    managed: 'BYOK (OpenAI, Anthropic, Gemini) or managed',
+    biz: 'Built-in English, Urdu & Roman Urdu AI',
+  },
+  {
+    id: 'cost',
+    factor: 'Usage cost model',
+    onprem: 'One-time hardware + setup; zero API token bills',
+    managed: 'Predictable managed retainer + BYOK spend caps',
+    biz: '0% markup on Meta rates; pay only for AI',
+  },
+  {
+    id: 'tools',
+    factor: 'Connects to',
+    onprem: 'ERP (Odoo/Tally/SAP), SQL, Excel, PDFs via MCP',
+    managed: 'ERP, CRM, sheets, email & WhatsApp via MCP',
+    biz: 'WhatsApp Business Cloud API, Email & CRM',
+  },
+  {
+    id: 'data',
+    factor: 'Data isolation',
+    onprem: 'AI processing stays strictly inside your walls',
+    managed: 'Isolated DB per client, zero shared data, full export',
+    biz: 'Hide-from-staff & Skip AI privacy controls',
+  },
+  {
+    id: 'control',
+    factor: 'Human control',
+    onprem: 'Approval gates, RBAC & immutable audit logs',
+    managed: 'Approval gates, spend caps & audit logs',
+    biz: '1-tap Kill-Switch & approval-first owner drafts',
+  },
+];
 ---
 
-<section id={id} class:list={['py-20 sm:py-24 bg-ink-950 text-white', className]}>
+<section id={id} data-deployment-finder class:list={['py-20 sm:py-24 bg-ink-950 text-white', className]}>
   <Container>
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-      <SectionHeading
-        eyebrow="Comparison Matrix"
-        title="Compare deployment models"
-        subtitle="Filter by capability to see which deployment model fits your privacy, operational, and budget requirements."
-        align="left"
-        tone="dark"
-      />
+    <SectionHeading
+      eyebrow="Find Your Fit"
+      title="Find the deployment that fits your business"
+      subtitle="Pick what matters most to your team. The matrix highlights the deciding rows, recommends the closest InvigoSol model, and passes it straight to your consultation brief."
+      align="left"
+      tone="dark"
+    />
 
-      <!-- Category Filter Pills -->
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter comparison capabilities" data-matrix-filters>
-        {filters.map((f, idx) => (
-          <button
-            type="button"
-            data-matrix-filter={f.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-            class:list={[
-              'matrix-filter-btn rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-colors cursor-pointer',
-              idx === 0
-                ? 'border-primary-500 bg-primary-600 text-white'
-                : 'border-white/15 bg-white/[0.04] text-neutral-300 hover:border-white/30 hover:text-white',
-            ]}
-          >
-            {f.label}
-          </button>
-        ))}
+    <!-- Interactive Priority Pills -->
+    <div
+      class="mt-8 flex flex-wrap gap-2.5"
+      role="group"
+      aria-label="Select your deployment priorities"
+      data-finder-picks
+    >
+      {priorities.map((p) => (
+        <button
+          type="button"
+          data-priority-id={p.id}
+          data-scores={JSON.stringify(p.scores)}
+          data-rows={JSON.stringify(p.rows)}
+          aria-pressed="false"
+          class="finder-pick-btn rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs sm:text-sm font-medium text-neutral-200 hover:border-primary-500/70 hover:bg-white/[0.08] transition-all cursor-pointer"
+        >
+          <span data-pick-prefix aria-hidden="true">+ </span>{p.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Live Verdict & Direct Pre-filled CTA Bar -->
+    <div class="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-h-[72px]">
+      <div class="flex items-center gap-3">
+        <span data-verdict-dot class="h-2.5 w-2.5 rounded-full bg-neutral-500 shrink-0 transition-all" aria-hidden="true"></span>
+        <p data-verdict-text class="text-sm sm:text-base font-medium text-neutral-300" aria-live="polite">
+          Select one or more priorities above to highlight your best match.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          type="button"
+          data-finder-reset
+          class="hidden text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 cursor-pointer"
+        >
+          Reset
+        </button>
+        <a
+          href="/contact/"
+          data-verdict-cta
+          class="hidden inline-flex items-center gap-2 rounded-full bg-primary-600 hover:bg-primary-700 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm shadow-primary-600/30 transition-colors"
+        >
+          <span data-verdict-cta-label>Scope this model</span>
+          <ArrowRight class="h-4 w-4" />
+        </a>
       </div>
     </div>
 
-    <div class="mt-10 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.03]">
-      <table class="w-full min-w-[720px] text-left text-sm border-collapse">
+    <!-- Comparison Matrix -->
+    <div class="mt-6 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.02]">
+      <table class="finder-matrix w-full min-w-[740px] text-left text-sm border-collapse">
         <thead>
           <tr class="border-b border-white/10 bg-white/[0.04]">
-            <th scope="col" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-primary-400 w-[34%]">
-              Capability
+            <th scope="col" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-neutral-400 w-[22%]">
+              Deciding Factor
             </th>
-            <th scope="col" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white w-[22%]">
-              On-Premise
+            <th scope="col" data-col="onprem" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white w-[26%] transition-colors">
+              Model 01 · On-Premise
             </th>
-            <th scope="col" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white bg-primary-600/10 w-[22%]">
-              Managed Tenant
+            <th scope="col" data-col="managed" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white w-[26%] transition-colors">
+              Model 02 · Managed Tenant
             </th>
-            <th scope="col" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white w-[22%]">
-              BizAgent
+            <th scope="col" data-col="biz" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white w-[26%] transition-colors">
+              Model 03 · BizAgent
             </th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-white/10" data-matrix-rows>
+        <tbody class="divide-y divide-white/10">
           {rows.map((r) => (
-            <tr data-matrix-cat={r.category} class="hover:bg-white/[0.02] transition-colors">
-              <th scope="row" class="px-5 py-3.5 font-medium text-neutral-100">
-                {r.capability}
+            <tr data-row={r.id} class="transition-colors">
+              <th scope="row" class="px-5 py-3.5 font-semibold text-neutral-200 transition-colors">
+                {r.factor}
               </th>
-              <td class="px-5 py-3.5 text-neutral-300">
-                <span class="inline-flex items-center gap-2">
-                  <span class:list={['h-2 w-2 rounded-full shrink-0', dotClass(r.onPrem.level)]} aria-hidden="true"></span>
-                  <span>{r.onPrem.label}</span>
-                </span>
-              </td>
-              <td class="px-5 py-3.5 text-neutral-200 bg-primary-600/[0.07]">
-                <span class="inline-flex items-center gap-2">
-                  <span class:list={['h-2 w-2 rounded-full shrink-0', dotClass(r.managed.level)]} aria-hidden="true"></span>
-                  <span>{r.managed.label}</span>
-                </span>
-              </td>
-              <td class="px-5 py-3.5 text-neutral-300">
-                <span class="inline-flex items-center gap-2">
-                  <span class:list={['h-2 w-2 rounded-full shrink-0', dotClass(r.bizagent.level)]} aria-hidden="true"></span>
-                  <span>{r.bizagent.label}</span>
-                </span>
-              </td>
+              <td data-col="onprem" class="px-5 py-3.5 text-neutral-300 transition-colors">{r.onprem}</td>
+              <td data-col="managed" class="px-5 py-3.5 text-neutral-300 transition-colors">{r.managed}</td>
+              <td data-col="biz" class="px-5 py-3.5 text-neutral-300 transition-colors">{r.biz}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
 
-    {showCta && (
+    {showGuideLink && (
       <div class="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-neutral-400">
-        <div class="flex flex-wrap items-center gap-5 font-mono text-xs">
-          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-primary-500"></span> Full support</span>
-          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-accent-400"></span> Optional / Scoped</span>
-          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-neutral-500"></span> Different model</span>
-        </div>
+        <p>Still weighing hardware, BYOK API keys, or total cost?</p>
         <div class="flex flex-wrap gap-3">
           <Button href="/contact/" size="sm">
-            Help me choose a model <ArrowRight class="h-4 w-4" />
+            Book a 30-min scoping call <ArrowRight class="h-4 w-4" />
           </Button>
           <Button href="/guides/on-premise-vs-managed-vs-cloud-ai/" variant="outline-white" size="sm">
-            Full comparison guide
+            Read full comparison guide
           </Button>
         </div>
       </div>
@@ -222,30 +183,124 @@ function dotClass(level: Level): string {
   </Container>
 </section>
 
+<style>
+  .finder-matrix thead th.is-fit-head {
+    background: rgba(232, 89, 12, 0.30);
+    color: #fed7aa;
+    box-shadow: inset 0 2px 0 #f5780f;
+  }
+  .finder-matrix tbody td.is-fit-cell {
+    background: rgba(232, 89, 12, 0.16);
+    color: #ffffff;
+  }
+  .finder-matrix tbody tr.is-key-row th {
+    box-shadow: inset 3px 0 0 #f5780f;
+    color: #ffffff;
+  }
+</style>
+
 <script>
-  document.querySelectorAll<HTMLElement>('[data-matrix-filters]').forEach((group) => {
-    const section = group.closest('section');
-    if (!section) return;
-    const buttons = group.querySelectorAll<HTMLButtonElement>('[data-matrix-filter]');
-    const rows = section.querySelectorAll<HTMLTableRowElement>('[data-matrix-cat]');
+  const MODEL_META: Record<string, { name: string; cta: string; href: string }> = {
+    onprem: {
+      name: 'Private / On-Premise AI',
+      cta: 'Scope On-Premise AI',
+      href: '/contact/?interest=on-premise',
+    },
+    managed: {
+      name: 'Managed Isolated-Tenant AI Agents',
+      cta: 'Request Managed Pilot',
+      href: '/contact/?interest=managed',
+    },
+    biz: {
+      name: 'BizAgent (WhatsApp + Email SaaS)',
+      cta: 'Explore BizAgent',
+      href: '/products/bizagent/',
+    },
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-deployment-finder]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-priority-id]'));
+    const verdictDot = root.querySelector<HTMLElement>('[data-verdict-dot]');
+    const verdictText = root.querySelector<HTMLElement>('[data-verdict-text]');
+    const verdictCta = root.querySelector<HTMLAnchorElement>('[data-verdict-cta]');
+    const verdictCtaLabel = root.querySelector<HTMLElement>('[data-verdict-cta-label]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-finder-reset]');
+    const colHeads = root.querySelectorAll<HTMLElement>('thead th[data-col]');
+    const colCells = root.querySelectorAll<HTMLElement>('tbody td[data-col]');
+    const matrixRows = root.querySelectorAll<HTMLElement>('tbody tr[data-row]');
+
+    const selected = new Set<string>();
+
+    function updateUi() {
+      const scores: Record<string, number> = { onprem: 0, managed: 0, biz: 0 };
+      const keyRows = new Set<string>();
+
+      buttons.forEach((btn) => {
+        const id = btn.dataset.priorityId || '';
+        const active = selected.has(id);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+
+        const prefix = btn.querySelector<HTMLElement>('[data-pick-prefix]');
+        if (prefix) prefix.textContent = active ? '✓ ' : '+ ';
+
+        btn.className = active
+          ? 'finder-pick-btn rounded-full border border-primary-500 bg-primary-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm shadow-primary-950/40 transition-all cursor-pointer'
+          : 'finder-pick-btn rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs sm:text-sm font-medium text-neutral-200 hover:border-primary-500/70 hover:bg-white/[0.08] transition-all cursor-pointer';
+
+        if (active) {
+          const s = JSON.parse(btn.dataset.scores || '{}') as Record<string, number>;
+          Object.entries(s).forEach(([k, v]) => {
+            scores[k] = (scores[k] || 0) + v;
+          });
+          const r = JSON.parse(btn.dataset.rows || '[]') as string[];
+          r.forEach((rowId) => keyRows.add(rowId));
+        }
+      });
+
+      const maxScore = Math.max(...Object.values(scores));
+      const winners = maxScore > 0 ? Object.keys(scores).filter((k) => scores[k] === maxScore) : [];
+      const singleFit = winners.length === 1 ? winners[0] : null;
+
+      colHeads.forEach((th) => th.classList.toggle('is-fit-head', winners.includes(th.dataset.col || '')));
+      colCells.forEach((td) => td.classList.toggle('is-fit-cell', winners.includes(td.dataset.col || '')));
+      matrixRows.forEach((tr) => tr.classList.toggle('is-key-row', keyRows.has(tr.dataset.row || '')));
+
+      resetBtn?.classList.toggle('hidden', selected.size === 0);
+
+      if (!verdictText || !verdictDot || !verdictCta || !verdictCtaLabel) return;
+
+      if (winners.length === 0) {
+        verdictDot.className = 'h-2.5 w-2.5 rounded-full bg-neutral-500 shrink-0 transition-all';
+        verdictText.textContent = 'Select one or more priorities above to highlight your best match.';
+        verdictCta.classList.add('hidden');
+      } else if (singleFit && MODEL_META[singleFit]) {
+        const m = MODEL_META[singleFit];
+        verdictDot.className = 'h-2.5 w-2.5 rounded-full bg-primary-500 shadow-[0_0_10px_#f5780f] shrink-0 transition-all';
+        verdictText.innerHTML = `Closest match: <strong class="text-white">${m.name}</strong>`;
+        verdictCta.href = m.href;
+        verdictCtaLabel.textContent = m.cta;
+        verdictCta.classList.remove('hidden');
+      } else {
+        verdictDot.className = 'h-2.5 w-2.5 rounded-full bg-accent-400 shrink-0 transition-all';
+        const names = winners.map((k) => `<strong class="text-white">${MODEL_META[k]?.name ?? k}</strong>`).join(' and ');
+        verdictText.innerHTML = `${names} fit equally well — pick one more priority to separate them.`;
+        verdictCta.classList.add('hidden');
+      }
+    }
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const filter = btn.dataset.matrixFilter || 'all';
-
-        buttons.forEach((b) => {
-          const active = b === btn;
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.className = active
-            ? 'matrix-filter-btn rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-colors cursor-pointer border-primary-500 bg-primary-600 text-white'
-            : 'matrix-filter-btn rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-colors cursor-pointer border-white/15 bg-white/[0.04] text-neutral-300 hover:border-white/30 hover:text-white';
-        });
-
-        rows.forEach((row) => {
-          const match = filter === 'all' || row.dataset.matrixCat === filter;
-          row.classList.toggle('hidden', !match);
-        });
+        const id = btn.dataset.priorityId || '';
+        if (!id) return;
+        if (selected.has(id)) selected.delete(id);
+        else selected.add(id);
+        updateUi();
       });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      selected.clear();
+      updateUi();
     });
   });
 </script>
