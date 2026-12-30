@@ -4,7 +4,7 @@ import SectionHeading from '../shared/SectionHeading.astro';
 import Button from '../shared/Button.astro';
 import Icon from '../shared/Icon.astro';
 import { deploymentModels } from '../../data/deploymentModels';
-import { ArrowRight, CheckCircle2 } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 
 interface Props {
   showGuideLink?: boolean;
@@ -14,79 +14,81 @@ interface Props {
 const { showGuideLink = true, class: className } = Astro.props;
 ---
 
-<section class:list={['py-20 sm:py-24', className]}>
+<section id="deployment-models" class:list={['py-20 sm:py-24', className]}>
   <Container>
     <SectionHeading
-      eyebrow="Three ways to deploy"
-      title="Choose how your organization runs AI"
-      subtitle="Keep AI inside your own premises, let InvigoSol operate a dedicated private tenant for you, or start today with BizAgent."
+      eyebrow="Three Deployment Models"
+      title="Three ways to run InvigoSol AI agents"
+      subtitle="Choose the level of data ownership, isolation, and operational control your organization needs — from fully on-premise to managed isolated-tenant to ready-to-use SaaS."
     />
 
     <div class="mt-14 grid gap-6 lg:grid-cols-3">
       {deploymentModels.map((model) => (
         <article
           class:list={[
-            'flex flex-col rounded-3xl border p-8 transition-all',
+            'flex flex-col rounded-3xl border p-7 sm:p-8 transition-all',
             model.featured
               ? 'border-primary-500 bg-ink-950 text-white shadow-2xl shadow-primary-950/15'
               : 'border-neutral-200 bg-white text-neutral-950 hover:border-primary-300 hover:shadow-xl hover:shadow-primary-900/5',
           ]}
         >
+          <!-- Top Model Number + Mode Tag (Clean Parallel Structure) -->
           <div class="flex items-center justify-between gap-3">
             <span
               class:list={[
-                'inline-flex h-12 w-12 items-center justify-center rounded-xl',
-                model.featured ? 'brand-gradient text-white' : 'bg-primary-50 text-primary-600',
+                'inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] font-bold tracking-wider',
+                model.featured
+                  ? 'bg-primary-600/20 text-primary-300 border border-primary-500/30'
+                  : 'bg-primary-50 text-primary-700 border border-primary-200/70',
               ]}
             >
-              <Icon name={model.icon} class="h-6 w-6" />
+              <Icon name={model.icon} class="h-3.5 w-3.5" />
+              {model.modelNumber}
             </span>
             <span
               class:list={[
-                'rounded-full px-3 py-1 text-xs font-semibold',
-                model.featured ? 'bg-primary-600/20 text-primary-300' : 'bg-neutral-100 text-neutral-700',
+                'font-mono text-[11px] font-semibold tracking-widest uppercase',
+                model.featured ? 'text-neutral-400' : 'text-neutral-500',
               ]}
             >
-              {model.badge}
+              {model.modeTag}
             </span>
           </div>
 
           <h3 class:list={['mt-6 text-2xl font-extrabold tracking-tight', model.featured ? 'text-white' : 'text-neutral-950']}>
-            {model.plainTitle}
+            {model.technicalTitle}
           </h3>
           <p class:list={['mt-1 text-sm font-semibold', model.featured ? 'text-primary-400' : 'text-primary-700']}>
-            {model.technicalTitle}
+            {model.plainTitle}
           </p>
-          <p class:list={['mt-4 text-sm leading-relaxed', model.featured ? 'text-neutral-300' : 'text-neutral-600']}>
+          <p class:list={['mt-3 text-sm leading-relaxed', model.featured ? 'text-neutral-300' : 'text-neutral-600']}>
             {model.summary}
           </p>
 
-          <ul class="mt-6 space-y-3 flex-1">
+          <ul class="mt-6 space-y-2.5 flex-1">
             {model.bullets.map((b) => (
               <li class:list={['flex items-start gap-2.5 text-sm leading-snug', model.featured ? 'text-neutral-200' : 'text-neutral-700']}>
-                <CheckCircle2 class:list={['h-4 w-4 mt-0.5 shrink-0', model.featured ? 'text-primary-400' : 'text-primary-600']} />
+                <span class:list={['font-bold leading-5 shrink-0', model.featured ? 'text-primary-400' : 'text-primary-600']} aria-hidden="true">▸</span>
                 <span>{b}</span>
               </li>
             ))}
           </ul>
 
-          <p
-            class:list={[
-              'mt-6 rounded-2xl p-4 text-xs leading-relaxed',
-              model.featured ? 'bg-white/[0.05] text-neutral-300' : 'bg-neutral-50 text-neutral-600',
-            ]}
-          >
-            <strong class:list={[model.featured ? 'text-white' : 'text-neutral-900']}>Best for:</strong> {model.bestFor}
-          </p>
-
-          <div class="mt-7">
-            <Button
-              href={model.ctaHref}
-              variant={model.featured ? 'primary' : 'outline'}
-              class="w-full"
-            >
-              {model.ctaLabel} <ArrowRight class="h-4 w-4" />
-            </Button>
+          <!-- Bottom Accent Divider + Best For + CTA -->
+          <div class="mt-7 pt-5">
+            <div class="h-px w-full bg-gradient-to-r from-transparent via-primary-500/50 to-transparent mb-4" aria-hidden="true"></div>
+            <p class:list={['font-mono text-[11px] uppercase tracking-wider', model.featured ? 'text-neutral-400' : 'text-neutral-500']}>
+              <strong class:list={[model.featured ? 'text-white' : 'text-neutral-900']}>Best for:</strong> {model.bestFor}
+            </p>
+            <div class="mt-5">
+              <Button
+                href={model.ctaHref}
+                variant={model.featured ? 'primary' : 'outline'}
+                class="w-full"
+              >
+                {model.ctaLabel} <ArrowRight class="h-4 w-4" />
+              </Button>
+            </div>
           </div>
         </article>
       ))}
@@ -95,13 +97,13 @@ const { showGuideLink = true, class: className } = Astro.props;
     {showGuideLink && (
       <div class="mt-10 rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <p class="text-sm font-bold text-neutral-950">Not sure whether on-premise, managed isolated-tenant, or SaaS fits best?</p>
+          <p class="text-sm font-bold text-neutral-950">Want the full side-by-side breakdown covering hardware, BYOK &amp; budgets?</p>
           <p class="mt-1 text-sm text-neutral-600">
-            Read our plain-English comparison covering privacy, hardware, BYOK API keys, and total operating cost.
+            Read our plain-English deployment guide built for business owners and IT leads.
           </p>
         </div>
         <Button href="/guides/on-premise-vs-managed-vs-cloud-ai/" variant="outline" size="sm" class="shrink-0">
-          Compare all 3 models <ArrowRight class="h-4 w-4" />
+          Read full guide <ArrowRight class="h-4 w-4" />
         </Button>
       </div>
     )}

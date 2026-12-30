@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/shared/Container.astro';
 import PageHero from '../../components/shared/PageHero.astro';
+import TechStackMarquee from '../../components/home/TechStackMarquee.astro';
 import DeploymentModelsSection from '../../components/home/DeploymentModelsSection.astro';
+import DeploymentComparisonMatrix from '../../components/shared/DeploymentComparisonMatrix.astro';
 import CTASection from '../../components/home/CTASection.astro';
 import Button from '../../components/shared/Button.astro';
 import { company } from '../../data/company';
@@ -54,7 +56,11 @@ const itemListJsonLd = {
     breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'AI Agents' }]}
   />
 
+  <TechStackMarquee />
+
   <DeploymentModelsSection showGuideLink={false} />
+
+  <DeploymentComparisonMatrix />
 
   <!-- Featured Industry Solution + Decision Guide -->
   <section class="py-20 sm:py-24 bg-neutral-50">

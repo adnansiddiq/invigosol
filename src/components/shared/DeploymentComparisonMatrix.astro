@@ -1,0 +1,251 @@
+---
+import Container from './Container.astro';
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import { ArrowRight } from '@lucide/astro';
+
+interface Props {
+  id?: string;
+  class?: string;
+  showCta?: boolean;
+}
+
+const { id = 'compare-models', class: className, showCta = true } = Astro.props;
+
+type Level = 'yes' | 'partial' | 'no';
+
+interface MatrixRow {
+  capability: string;
+  category: 'privacy' | 'ops' | 'cost';
+  onPrem: { level: Level; label: string };
+  managed: { level: Level; label: string };
+  bizagent: { level: Level; label: string };
+}
+
+const rows: MatrixRow[] = [
+  {
+    capability: 'AI processing stays inside your premises',
+    category: 'privacy',
+    onPrem: { level: 'yes', label: 'Yes (Local hardware)' },
+    managed: { level: 'partial', label: 'Dedicated VPC / server' },
+    bizagent: { level: 'no', label: 'Cloud SaaS' },
+  },
+  {
+    capability: 'Dedicated single-tenant database isolation',
+    category: 'privacy',
+    onPrem: { level: 'yes', label: 'Yes' },
+    managed: { level: 'yes', label: 'Yes (Zero shared DB)' },
+    bizagent: { level: 'partial', label: 'Workspace-scoped SaaS' },
+  },
+  {
+    capability: 'Role-based access (RBAC) & audit logs',
+    category: 'privacy',
+    onPrem: { level: 'yes', label: 'Yes' },
+    managed: { level: 'yes', label: 'Yes' },
+    bizagent: { level: 'partial', label: 'Team roles + Hide chats' },
+  },
+  {
+    capability: 'Human-in-the-loop approval gates',
+    category: 'ops',
+    onPrem: { level: 'yes', label: 'Yes' },
+    managed: { level: 'yes', label: 'Yes' },
+    bizagent: { level: 'yes', label: 'Yes (Chief of Staff)' },
+  },
+  {
+    capability: 'ERP, SQL, Excel & MCP tool connectors',
+    category: 'ops',
+    onPrem: { level: 'yes', label: 'Yes (Direct LAN)' },
+    managed: { level: 'yes', label: 'Yes (Secure MCP)' },
+    bizagent: { level: 'partial', label: 'Custom / via API' },
+  },
+  {
+    capability: 'WhatsApp Cloud API + shared Email inbox',
+    category: 'ops',
+    onPrem: { level: 'partial', label: 'Optional bridge' },
+    managed: { level: 'partial', label: 'Optional connector' },
+    bizagent: { level: 'yes', label: 'Built-in + Coexistence' },
+  },
+  {
+    capability: 'English, Urdu & Roman Urdu AI agents',
+    category: 'ops',
+    onPrem: { level: 'yes', label: 'Yes' },
+    managed: { level: 'yes', label: 'Yes' },
+    bizagent: { level: 'yes', label: 'Yes' },
+  },
+  {
+    capability: 'You own the hardware (zero API token bills)',
+    category: 'cost',
+    onPrem: { level: 'yes', label: 'Yes (Local open-weight)' },
+    managed: { level: 'no', label: 'Hosted by InvigoSol' },
+    bizagent: { level: 'no', label: 'SaaS usage' },
+  },
+  {
+    capability: 'Bring Your Own API Key (BYOK) with caps',
+    category: 'cost',
+    onPrem: { level: 'partial', label: 'Optional hybrid' },
+    managed: { level: 'yes', label: 'Yes (API keys only)' },
+    bizagent: { level: 'no', label: 'Built-in AI credits' },
+  },
+  {
+    capability: 'No DevOps or server maintenance needed',
+    category: 'cost',
+    onPrem: { level: 'partial', label: 'Optional AMC' },
+    managed: { level: 'yes', label: '100% managed' },
+    bizagent: { level: 'yes', label: '100% managed' },
+  },
+  {
+    capability: '0% markup on Meta WhatsApp API rates',
+    category: 'cost',
+    onPrem: { level: 'partial', label: 'If bridged' },
+    managed: { level: 'partial', label: 'If bridged' },
+    bizagent: { level: 'yes', label: 'Yes' },
+  },
+  {
+    capability: 'Typical time to go live',
+    category: 'cost',
+    onPrem: { level: 'partial', label: '4–8 weeks' },
+    managed: { level: 'partial', label: '3–6 weeks' },
+    bizagent: { level: 'yes', label: 'Same day' },
+  },
+];
+
+const filters = [
+  { id: 'all', label: 'All capabilities' },
+  { id: 'privacy', label: 'Privacy & isolation' },
+  { id: 'ops', label: 'Operations & tools' },
+  { id: 'cost', label: 'Cost & ownership' },
+] as const;
+
+function dotClass(level: Level): string {
+  if (level === 'yes') return 'bg-primary-500 shadow-[0_0_8px_rgba(245,120,15,0.65)]';
+  if (level === 'partial') return 'bg-accent-400';
+  return 'bg-neutral-500';
+}
+---
+
+<section id={id} class:list={['py-20 sm:py-24 bg-ink-950 text-white', className]}>
+  <Container>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="Comparison Matrix"
+        title="Compare deployment models"
+        subtitle="Filter by capability to see which deployment model fits your privacy, operational, and budget requirements."
+        align="left"
+        tone="dark"
+      />
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter comparison capabilities" data-matrix-filters>
+        {filters.map((f, idx) => (
+          <button
+            type="button"
+            data-matrix-filter={f.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'matrix-filter-btn rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-colors cursor-pointer',
+              idx === 0
+                ? 'border-primary-500 bg-primary-600 text-white'
+                : 'border-white/15 bg-white/[0.04] text-neutral-300 hover:border-white/30 hover:text-white',
+            ]}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.03]">
+      <table class="w-full min-w-[720px] text-left text-sm border-collapse">
+        <thead>
+          <tr class="border-b border-white/10 bg-white/[0.04]">
+            <th scope="col" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-primary-400 w-[34%]">
+              Capability
+            </th>
+            <th scope="col" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white w-[22%]">
+              On-Premise
+            </th>
+            <th scope="col" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white bg-primary-600/10 w-[22%]">
+              Managed Tenant
+            </th>
+            <th scope="col" class="px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider text-white w-[22%]">
+              BizAgent
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10" data-matrix-rows>
+          {rows.map((r) => (
+            <tr data-matrix-cat={r.category} class="hover:bg-white/[0.02] transition-colors">
+              <th scope="row" class="px-5 py-3.5 font-medium text-neutral-100">
+                {r.capability}
+              </th>
+              <td class="px-5 py-3.5 text-neutral-300">
+                <span class="inline-flex items-center gap-2">
+                  <span class:list={['h-2 w-2 rounded-full shrink-0', dotClass(r.onPrem.level)]} aria-hidden="true"></span>
+                  <span>{r.onPrem.label}</span>
+                </span>
+              </td>
+              <td class="px-5 py-3.5 text-neutral-200 bg-primary-600/[0.07]">
+                <span class="inline-flex items-center gap-2">
+                  <span class:list={['h-2 w-2 rounded-full shrink-0', dotClass(r.managed.level)]} aria-hidden="true"></span>
+                  <span>{r.managed.label}</span>
+                </span>
+              </td>
+              <td class="px-5 py-3.5 text-neutral-300">
+                <span class="inline-flex items-center gap-2">
+                  <span class:list={['h-2 w-2 rounded-full shrink-0', dotClass(r.bizagent.level)]} aria-hidden="true"></span>
+                  <span>{r.bizagent.label}</span>
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    {showCta && (
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-neutral-400">
+        <div class="flex flex-wrap items-center gap-5 font-mono text-xs">
+          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-primary-500"></span> Full support</span>
+          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-accent-400"></span> Optional / Scoped</span>
+          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-neutral-500"></span> Different model</span>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <Button href="/contact/" size="sm">
+            Help me choose a model <ArrowRight class="h-4 w-4" />
+          </Button>
+          <Button href="/guides/on-premise-vs-managed-vs-cloud-ai/" variant="outline-white" size="sm">
+            Full comparison guide
+          </Button>
+        </div>
+      </div>
+    )}
+  </Container>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-matrix-filters]').forEach((group) => {
+    const section = group.closest('section');
+    if (!section) return;
+    const buttons = group.querySelectorAll<HTMLButtonElement>('[data-matrix-filter]');
+    const rows = section.querySelectorAll<HTMLTableRowElement>('[data-matrix-cat]');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.matrixFilter || 'all';
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active
+            ? 'matrix-filter-btn rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-colors cursor-pointer border-primary-500 bg-primary-600 text-white'
+            : 'matrix-filter-btn rounded-full border px-4 py-2 font-mono text-xs font-semibold transition-colors cursor-pointer border-white/15 bg-white/[0.04] text-neutral-300 hover:border-white/30 hover:text-white';
+        });
+
+        rows.forEach((row) => {
+          const match = filter === 'all' || row.dataset.matrixCat === filter;
+          row.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  });
+</script>

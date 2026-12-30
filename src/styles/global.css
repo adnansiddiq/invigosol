@@ -76,6 +76,31 @@
   background-size: 48px 48px;
 }
 
+@keyframes invigosol-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: invigosol-marquee 34s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
 /* Long-form legal and product copy. */
 .prose-legal h2 {
   margin-top: 2.5rem;

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/home/HeroSection.astro';
+import TechStackMarquee from '../components/home/TechStackMarquee.astro';
 import DeploymentModelsSection from '../components/home/DeploymentModelsSection.astro';
+import DeploymentComparisonMatrix from '../components/shared/DeploymentComparisonMatrix.astro';
 import ServicesOverview from '../components/home/ServicesOverview.astro';
 import ProductsSpotlight from '../components/home/ProductsSpotlight.astro';
 import WhyChooseUs from '../components/home/WhyChooseUs.astro';
@@ -53,7 +55,9 @@ const faqs = [
   jsonLd={[websiteJsonLd]}
 >
   <HeroSection />
-  <DeploymentModelsSection />
+  <TechStackMarquee />
+  <DeploymentModelsSection showGuideLink={false} />
+  <DeploymentComparisonMatrix />
   <ServicesOverview />
   <ProductsSpotlight />
   <WhyChooseUs />

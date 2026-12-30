@@ -1,0 +1,37 @@
+---
+// Pure CSS infinite scrolling AI & ERP stack marquee (0 KB JS, pauses on hover, respects prefers-reduced-motion).
+const items = [
+  'LOCAL LLMS (VLLM · OLLAMA · MLX)',
+  'PRIVATE RAG (PGVECTOR · QDRANT)',
+  'MCP TOOL CONNECTORS',
+  'BYOK (OPENAI · ANTHROPIC · GEMINI)',
+  'ODOO',
+  'TALLY',
+  'QUICKBOOKS',
+  'SAP',
+  'CUSTOM SQL & EXCEL',
+  'WHATSAPP CLOUD API',
+  'HUMAN APPROVAL GATES',
+  'ISOLATED TENANTS',
+];
+---
+
+<section
+  aria-label="Supported AI technologies and business integrations"
+  class="border-y border-white/10 bg-ink-900 text-neutral-300 overflow-hidden select-none"
+>
+  <div class="marquee-wrap relative py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+    <div class="marquee-track">
+      {[0, 1].map((dup) => (
+        <ul class="flex shrink-0 items-center gap-10 pr-10" aria-hidden={dup === 1 ? 'true' : undefined}>
+          {items.map((label) => (
+            <li class="flex items-center gap-3 whitespace-nowrap font-mono text-xs font-medium tracking-wider text-neutral-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-primary-500" aria-hidden="true"></span>
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
