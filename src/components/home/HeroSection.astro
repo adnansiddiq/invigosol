@@ -1,22 +1,27 @@
 ---
 import Container from '../shared/Container.astro';
 import Button from '../shared/Button.astro';
-import { ArrowRight, Bot, MessageCircle, Sparkles, ShieldCheck } from '@lucide/astro';
+import { company } from '../../data/company';
+import { ArrowRight, Bot, Server, ShieldCheck, Sparkles, MessageCircle } from '@lucide/astro';
 
 const capabilities = [
-  'AI agents & MCP',
-  'LLM & RAG apps',
-  'WhatsApp Cloud API',
-  'AI automation',
-  'Cloud, DevOps & LLMOps',
-  'Cybersecurity',
+  'Private on-premise AI brains',
+  'Managed isolated-tenant agents',
+  'Custom MCP & ERP connectors',
+  'Warehouse & back-office automation',
+  'WhatsApp Cloud API & BizAgent',
+  'Lahore HQ · Global delivery',
 ];
 
 const cards = [
-  { icon: Bot, title: 'Support agent', detail: 'Resolved 4 tickets · 2 waiting for approval' },
-  { icon: MessageCircle, title: 'WhatsApp inbox', detail: '3 hot leads flagged · 0 unanswered' },
-  { icon: ShieldCheck, title: 'Guardrails', detail: 'All actions logged and policy-checked' },
+  { icon: Server, title: 'Private AI Brain', detail: 'On-premise local LLM or dedicated isolated tenant' },
+  { icon: Bot, title: 'Warehouse & Ops Agent', detail: 'Live stock checked · 2 PO drafts awaiting approval' },
+  { icon: ShieldCheck, title: 'Guardrails & Audit', detail: 'Role-based access · every tool call logged' },
 ];
+
+const whatsappHref = `${company.whatsappUrl}?text=${encodeURIComponent(
+  'Hi InvigoSol, I would like to discuss a private or managed AI agent setup for my business.',
+)}`;
 ---
 
 <section class="relative overflow-hidden bg-ink-950 text-white">
@@ -28,20 +33,26 @@ const cards = [
     <div class="grid items-center gap-14 lg:grid-cols-12">
       <div class="lg:col-span-7">
         <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-neutral-300">
-          <Sparkles class="h-3.5 w-3.5 text-primary-400" /> AI-native engineering partner
+          <Sparkles class="h-3.5 w-3.5 text-primary-400" /> AI Agent Engineering · Lahore, Pakistan &amp; Worldwide
         </p>
         <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.05]">
-          AI that does real work <span class="text-brand-gradient">in your business.</span>
+          Private AI agents that run real work <span class="text-brand-gradient">in your business.</span>
         </h1>
         <p class="mt-6 text-lg sm:text-xl text-neutral-300 leading-relaxed max-w-2xl">
-          InvigoSol designs, builds and runs AI agents, LLM applications, WhatsApp Business integrations and the
-          cloud platforms underneath them, with guardrails and measurable results from the first pilot.
+          InvigoSol builds custom organizational AI brains and autonomous agents — deployed on-premise in your office or
+          warehouse, operated in a dedicated isolated tenant, or ready today through BizAgent — connected to your ERP,
+          documents, and WhatsApp.
         </p>
-        <div class="mt-9 flex flex-col sm:flex-row gap-3">
-          <Button href="/contact" size="lg">
+        <div class="mt-9 flex flex-col sm:flex-row flex-wrap gap-3">
+          <Button href="/contact/" size="lg">
             Book a free consultation <ArrowRight class="h-5 w-5" />
           </Button>
-          <Button href="/services" variant="outline-white" size="lg">Explore services</Button>
+          <Button href="/solutions/" variant="outline-white" size="lg">
+            Explore deployment models
+          </Button>
+          <Button href={whatsappHref} variant="outline-white" size="lg" external>
+            <MessageCircle class="h-5 w-5" /> WhatsApp us
+          </Button>
         </div>
       </div>
 
@@ -52,8 +63,8 @@ const cards = [
             <div class="flex items-center gap-3 border-b border-white/10 pb-4">
               <img src="/images/brand/invigosol-icon.svg" alt="" width="36" height="40" class="h-10 w-auto" />
               <div>
-                <p class="text-sm font-semibold">Operations overview</p>
-                <p class="text-xs text-neutral-400">Today · live</p>
+                <p class="text-sm font-semibold">Organizational AI Brain</p>
+                <p class="text-xs text-neutral-400">Private workspace · approval-gated</p>
               </div>
             </div>
             <ul class="mt-4 space-y-3">

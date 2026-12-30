@@ -3,12 +3,12 @@ import Container from '../shared/Container.astro';
 import Logo from '../shared/Logo.astro';
 import { company } from '../../data/company';
 import { footerLinks } from '../../data/navigation';
-import { Mail, ArrowUpRight } from '@lucide/astro';
+import { Mail, MessageCircle, ArrowUpRight } from '@lucide/astro';
 
 const columns = [
+  { title: 'Solutions', links: footerLinks.solutions },
   { title: 'Services', links: footerLinks.services },
-  { title: 'Products', links: footerLinks.products },
-  { title: 'Company', links: footerLinks.company },
+  { title: 'Products & Company', links: [...footerLinks.products, ...footerLinks.company] },
   { title: 'Legal', links: footerLinks.legal },
 ];
 
@@ -16,7 +16,7 @@ const social = [
   { label: 'LinkedIn', href: company.social.linkedin },
   { label: 'GitHub', href: company.social.github },
   { label: 'X (Twitter)', href: company.social.twitter },
-];
+].filter((s) => Boolean(s.href && s.href.trim().length > 0));
 ---
 
 <footer class="bg-ink-950 text-neutral-400">
@@ -27,18 +27,30 @@ const social = [
       <div class="col-span-2">
         <a href="/" aria-label="InvigoSol home"><Logo tone="dark" /></a>
         <p class="mt-4 text-sm leading-relaxed max-w-xs">{company.description}</p>
-        <a href={`mailto:${company.email}`} class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-white hover:text-primary-400 transition-colors">
-          <Mail class="h-4 w-4" /> {company.email}
-        </a>
-        <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-          {social.map((s) => (
-            <li>
-              <a href={s.href} class="inline-flex items-center gap-1 text-sm hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
-                {s.label} <ArrowUpRight class="h-3.5 w-3.5" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div class="mt-5 flex flex-col gap-2">
+          <a href={`mailto:${company.email}`} class="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-primary-400 transition-colors">
+            <Mail class="h-4 w-4" /> {company.email}
+          </a>
+          <a
+            href={`${company.whatsappUrl}?text=${encodeURIComponent('Hi InvigoSol, I would like to discuss an AI agent setup for my business.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-primary-400 transition-colors"
+          >
+            <MessageCircle class="h-4 w-4" /> WhatsApp {company.phone}
+          </a>
+        </div>
+        {social.length > 0 && (
+          <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            {social.map((s) => (
+              <li>
+                <a href={s.href} class="inline-flex items-center gap-1 text-sm hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
+                  {s.label} <ArrowUpRight class="h-3.5 w-3.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {columns.map((col) => (

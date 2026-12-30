@@ -28,7 +28,7 @@ const itemListJsonLd = {
   itemListElement: services.map((s, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    url: `${company.siteUrl}/services/${s.slug}`,
+    url: `${company.siteUrl}/services/${s.slug}/`,
     name: s.title,
   })),
 };
@@ -37,7 +37,7 @@ const itemListJsonLd = {
 <BaseLayout
   title="AI, Automation & Software Engineering Services | InvigoSol"
   description="AI agent development, generative AI and LLM apps, AI automation, WhatsApp Business API, SaaS engineering, DevOps and MLOps, architecture and managed IT."
-  canonicalPath="/services"
+  canonicalPath="/services/"
   jsonLd={[itemListJsonLd]}
 >
   <PageHero

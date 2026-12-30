@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/shared/Container.astro';
+import PageHero from '../../components/shared/PageHero.astro';
+import SectionHeading from '../../components/shared/SectionHeading.astro';
+import Button from '../../components/shared/Button.astro';
+import FaqSection from '../../components/shared/FaqSection.astro';
+import CTASection from '../../components/home/CTASection.astro';
+import { company } from '../../data/company';
+import { ArrowRight, Server, ShieldCheck, Database, Workflow, Lock, Cpu, CheckCircle2 } from '@lucide/astro';
+
+const capabilities = [
+  {
+    icon: Cpu,
+    title: 'Local open-weight LLM inference',
+    description:
+      'We deploy proven open-weight models on your office GPU server or Apple Silicon workstation using engines such as vLLM, Ollama, or MLX — keeping prompts and responses inside your network.',
+  },
+  {
+    icon: Database,
+    title: 'Private organizational AI brain (RAG)',
+    description:
+      'Index your PDFs, price lists, SOPs, invoices, spreadsheets, and SQL databases inside a private local vector database (such as pgvector or Qdrant) with strict per-user access controls.',
+  },
+  {
+    icon: Workflow,
+    title: 'Custom agents & MCP connectors',
+    description:
+      'Connect agents to your existing internal tools (ERP, accounting, inventory databases, files, and optional email or WhatsApp) via typed APIs and Model Context Protocol (MCP) servers.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Approval gates & immutable audit logs',
+    description:
+      'Agents can read, summarize, and draft freely, while sensitive actions — updating records, creating POs, or replying externally — wait for human approval with full action logs.',
+  },
+  {
+    icon: Lock,
+    title: 'Role-based visibility',
+    description:
+      'Owners see financial summaries and cross-branch alerts; warehouse, sales, or accounts staff only see the documents and tools granted to their role.',
+  },
+  {
+    icon: Server,
+    title: 'Hardware sizing advisory & clean handover',
+    description:
+      'We recommend exact hardware specifications for your concurrency and model needs (you procure and own the machine), then install, harden, document, and train your team.',
+  },
+];
+
+const steps = [
+  {
+    step: '01',
+    title: 'Workflow & hardware sizing',
+    description: 'We map your data sources, user count, and agent jobs, then provide exact hardware specs for your premises or private VPC.',
+  },
+  {
+    step: '02',
+    title: 'Local brain & model setup',
+    description: 'We install the local inference runtime, private vector store, authentication, and document ingestion pipeline on your server.',
+  },
+  {
+    step: '03',
+    title: 'Custom agents & guardrails',
+    description: 'We build your scoped MCP connectors, configure custom jobs, and test accuracy and approval gates on real company cases.',
+  },
+  {
+    step: '04',
+    title: 'Team training & optional AMC',
+    description: 'Your staff go live on the private web portal (plus optional WhatsApp/mobile access), with full handover or an optional support plan.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Does our business data leave our office or go to public cloud AI?',
+    answer:
+      'With an on-premise local model deployment, AI processing and document retrieval stay inside your premises or private VPC. External integrations such as WhatsApp, email, or optional hybrid API routing are added only when you explicitly request them.',
+  },
+  {
+    question: 'Do you sell or ship servers?',
+    answer:
+      'No. InvigoSol provides hardware sizing advice, software engineering, installation, and configuration. You buy and own the hardware directly from your preferred vendor so there is no markup and full ownership stays with you.',
+  },
+  {
+    question: 'What kind of hardware is needed to run a private AI brain in Pakistan?',
+    answer:
+      'Requirements depend on how many staff query the system simultaneously and which open-weight model size fits your workflows. Small to mid-sized offices often run comfortably on a dedicated GPU workstation or high-memory Apple Silicon machine; larger teams use a rack server with enterprise GPUs. We size this precisely during discovery.',
+  },
+  {
+    question: 'What if we do not have an in-house IT team to maintain a server?',
+    answer:
+      'If you want dedicated privacy without managing hardware or Linux servers yourself, choose our Managed Isolated-Tenant AI Agents model — InvigoSol operates your isolated stack end to end.',
+  },
+  {
+    question: 'Can on-premise agents still connect to our ERP, Excel sheets, or WhatsApp?',
+    answer:
+      'Yes. We connect your private brain to local databases, spreadsheets, and ERPs over your internal network, and can optionally bridge approved summaries or notifications to WhatsApp or email under strict policy controls.',
+  },
+];
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Private & On-Premise AI Agent Setup',
+  serviceType: 'On-Premise AI & Private LLM Deployment',
+  description:
+    'Private organizational AI brain and custom AI agents deployed on your office or warehouse server using local open-weight LLMs, private RAG, and MCP tool integrations.',
+  provider: { '@id': `${company.siteUrl}/#organization` },
+  areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'Worldwide'],
+  url: `${company.siteUrl}/solutions/private-ai-on-premise/`,
+};
+---
+
+<BaseLayout
+  title="Private & On-Premise AI Setup Pakistan | Local LLM Agents | InvigoSol"
+  description="Deploy a private organizational AI brain and custom AI agents on your office or warehouse server. Local open-weight LLMs, private RAG, MCP connectors, and human approval gates."
+  canonicalPath="/solutions/private-ai-on-premise/"
+  jsonLd={[serviceJsonLd]}
+>
+  <PageHero
+    eyebrow="Model 1 · Runs in your office"
+    title="Private & on-premise AI brain for your organization"
+    subtitle="Run custom AI agents over your company documents, stock, ERP, and operations directly on your own premises or private VPC — keeping AI processing inside your network without relying on public cloud AI."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Solutions', href: '/solutions/' },
+      { label: 'Private / On-Premise AI' },
+    ]}
+  >
+    <div class="mt-9 flex flex-col sm:flex-row gap-3">
+      <Button href="/contact/" size="lg">
+        Scope your on-premise setup <ArrowRight class="h-5 w-5" />
+      </Button>
+      <Button href="/guides/on-premise-vs-managed-vs-cloud-ai/" variant="outline-white" size="lg">
+        Compare deployment models
+      </Button>
+    </div>
+  </PageHero>
+
+  <!-- Why On-Premise -->
+  <section class="py-20 sm:py-24">
+    <Container>
+      <div class="grid gap-12 lg:grid-cols-2 items-start">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary-600">Why organizations choose on-premise</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-neutral-950">Keep sensitive ledgers, stock, and contracts inside your walls</h2>
+          <p class="mt-5 text-lg text-neutral-700 leading-relaxed">
+            Many business owners in Pakistan and the Gulf want AI to read invoices, check warehouse inventory, summarize
+            supplier terms, and answer staff questions — but refuse to upload proprietary data to public chatbots or pay
+            unpredictable per-token USD bills every month.
+          </p>
+          <p class="mt-4 text-lg text-neutral-700 leading-relaxed">
+            InvigoSol builds a private organizational AI brain directly on your own hardware or private VPC. Your team talks
+            to scoped agents through a clean internal web portal (with optional WhatsApp or email bridges only if you want
+            them), while inference, embeddings, and logs stay under your control.
+          </p>
+        </div>
+
+        <div class="rounded-3xl border border-neutral-200 bg-neutral-50 p-8">
+          <h3 class="text-xl font-bold text-neutral-950">Ideal for organizations that need</h3>
+          <ul class="mt-6 space-y-4 text-sm text-neutral-700">
+            <li class="flex items-start gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary-600 shrink-0 mt-0.5" />
+              <span><strong>Zero public-cloud AI uploads</strong> for supplier pricing, financial ledgers, patient records, or client contracts.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary-600 shrink-0 mt-0.5" />
+              <span><strong>Predictable local compute</strong> without recurring foreign-currency token bills scaling with staff usage.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary-600 shrink-0 mt-0.5" />
+              <span><strong>Direct LAN access</strong> to on-premise ERPs, warehouse management systems, accounting tools, and shared folders.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary-600 shrink-0 mt-0.5" />
+              <span><strong>Full ownership</strong> of hardware, configuration, prompts, connectors, and data.</span>
+            </li>
+          </ul>
+          <p class="mt-6 pt-5 border-t border-neutral-200 text-xs text-neutral-500">
+            Prefer not to buy or manage servers? See our <a href="/solutions/managed-ai-agents/" class="font-semibold text-primary-700 underline">Managed Isolated-Tenant AI Agents</a> model.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Technical Architecture -->
+  <section class="py-20 sm:py-24 bg-neutral-50">
+    <Container>
+      <SectionHeading
+        eyebrow="Architecture"
+        title="What we install and configure on your premises"
+        subtitle="Built with modern, open standards so you are never locked into a single vendor."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {capabilities.map(({ icon: CapIcon, title, description }) => (
+          <div class="rounded-2xl border border-neutral-200 bg-white p-7">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+              <CapIcon class="h-5 w-5" />
+            </div>
+            <h3 class="text-lg font-bold text-neutral-950">{title}</h3>
+            <p class="mt-2 text-sm text-neutral-600 leading-relaxed">{description}</p>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Delivery Process -->
+  <section class="py-20 sm:py-24">
+    <Container>
+      <SectionHeading eyebrow="How it works" title="From hardware sizing to live office agents" />
+      <ol class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s) => (
+          <li class="rounded-2xl border border-neutral-200 p-6">
+            <span class="font-[family-name:var(--font-brand)] text-4xl font-extrabold italic text-primary-500">{s.step}</span>
+            <h3 class="mt-2 text-lg font-bold text-neutral-950">{s.title}</h3>
+            <p class="mt-1 text-sm text-neutral-600 leading-relaxed">{s.description}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+
+  <FaqSection faqs={faqs} title="On-premise AI: common questions" class="bg-neutral-50" />
+
+  <CTASection
+    title="Planning a private AI setup for your office or warehouse?"
+    subtitle="Book a free 30-minute architecture call. We will tell you honestly what hardware you need, what jobs to automate first, and how fast you can go live."
+  />
+</BaseLayout>

@@ -27,31 +27,49 @@ const {
 } = Astro.props;
 
 // Match the sitemap, which lists every page with a trailing slash.
-const canonicalUrl = `${company.siteUrl}${canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`}`;
+const normalizedCanonicalPath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${company.siteUrl}${normalizedCanonicalPath}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${company.siteUrl}${ogImage}`;
 
-const postalAddress = company.address
-  ? { address: { '@type': 'PostalAddress', streetAddress: company.address, addressCountry: company.country || undefined } }
-  : {};
+const sameAs = [company.social.linkedin, company.social.github, company.social.twitter].filter(
+  (url): url is string => Boolean(url && url.trim().length > 0),
+);
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': `${company.siteUrl}/#organization`,
   name: company.name,
   legalName: company.legalName,
-  url: company.siteUrl,
+  url: `${company.siteUrl}/`,
   logo: `${company.siteUrl}/images/brand/logo-mark.png`,
+  image: `${company.siteUrl}/images/og-default.png`,
   description: company.description,
   email: company.email,
-  ...postalAddress,
+  telephone: company.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.addressStructured.streetAddress,
+    addressLocality: company.addressStructured.addressLocality,
+    addressRegion: company.addressStructured.addressRegion,
+    postalCode: company.addressStructured.postalCode,
+    addressCountry: company.addressStructured.addressCountry,
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'Pakistan' },
+    { '@type': 'Country', name: 'United Arab Emirates' },
+    { '@type': 'Country', name: 'Saudi Arabia' },
+    'Worldwide',
+  ],
   contactPoint: {
     '@type': 'ContactPoint',
     email: company.email,
+    telephone: company.phone,
     contactType: 'sales',
+    availableLanguage: ['English', 'Urdu'],
   },
   brand: products.map((p) => ({ '@type': 'Brand', name: p.name, url: p.url })),
-  sameAs: [company.social.linkedin, company.social.github, company.social.twitter],
+  ...(sameAs.length > 0 ? { sameAs } : {}),
 };
 ---
 
@@ -101,7 +119,7 @@ const organizationJsonLd = {
 
     <meta name="theme-color" content="#e8590c" />
 
-    <!-- Organization JSON-LD (all pages) -->
+    <!-- Organization & ProfessionalService JSON-LD (all pages) -->
     <JsonLd data={organizationJsonLd} />
 
     <!-- Additional JSON-LD -->

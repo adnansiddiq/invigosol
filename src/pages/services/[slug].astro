@@ -32,8 +32,8 @@ const serviceJsonLd = {
   serviceType: service.title,
   description: service.meta.description,
   provider: { '@id': `${company.siteUrl}/#organization` },
-  areaServed: 'Worldwide',
-  url: `${company.siteUrl}/services/${service.slug}`,
+  areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'Worldwide'],
+  url: `${company.siteUrl}/services/${service.slug}/`,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: service.title,
@@ -48,7 +48,7 @@ const serviceJsonLd = {
 <BaseLayout
   title={service.meta.title}
   description={service.meta.description}
-  canonicalPath={`/services/${service.slug}`}
+  canonicalPath={`/services/${service.slug}/`}
   jsonLd={[serviceJsonLd]}
 >
   <PageHero
@@ -56,12 +56,12 @@ const serviceJsonLd = {
     subtitle={service.tagline}
     breadcrumbs={[
       { label: 'Home', href: '/' },
-      { label: 'Services', href: '/services' },
+      { label: 'Services', href: '/services/' },
       { label: service.shortTitle },
     ]}
   >
     <div class="mt-9 flex flex-col sm:flex-row gap-3">
-      <Button href="/contact" size="lg">Talk to an expert <ArrowRight class="h-5 w-5" /></Button>
+      <Button href="/contact/" size="lg">Talk to an expert <ArrowRight class="h-5 w-5" /></Button>
     </div>
   </PageHero>
 

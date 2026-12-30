@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/shared/Container.astro';
+import PageHero from '../../components/shared/PageHero.astro';
+import SectionHeading from '../../components/shared/SectionHeading.astro';
+import Button from '../../components/shared/Button.astro';
+import FaqSection from '../../components/shared/FaqSection.astro';
+import CTASection from '../../components/home/CTASection.astro';
+import { company } from '../../data/company';
+import { ArrowRight, Warehouse, FileText, BellRing, Database, MessageCircle, ShieldCheck, CheckCircle2 } from '@lucide/astro';
+
+const workflows = [
+  {
+    icon: Warehouse,
+    title: 'Instant stock & SKU lookups',
+    description:
+      'Ask in plain English, Urdu, or Roman Urdu: "How many units of SKU-402 are left in Warehouse B, and what is below reorder level?" — grounded directly in your live inventory database or sheets.',
+  },
+  {
+    icon: FileText,
+    title: 'Invoice, GRN & dispatch document extraction',
+    description:
+      'Read supplier invoices, Goods Receipt Notes (GRNs), delivery challans, and bilti/transport slips automatically, check totals against purchase orders, and queue clean entries for accounts approval.',
+  },
+  {
+    icon: BellRing,
+    title: 'Daily owner morning briefings',
+    description:
+      'Receive a concise daily summary covering dispatches completed, stock running low, slow-moving or dead stock, pending supplier deliveries, and overdue customer recoveries.',
+  },
+  {
+    icon: Database,
+    title: 'Works with your existing systems',
+    description:
+      'Connects via APIs, database views, or structured sheet sync to your current ERP, accounting software, WMS, PostgreSQL/MySQL/SQL Server databases, and Excel workbooks — no forced rip-and-replace.',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Web portal + optional WhatsApp access',
+    description:
+      'Warehouse supervisors and owners can interact through a private web dashboard or approved WhatsApp workflows without digging through five different spreadsheets.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Strict role permissions & approvals',
+    description:
+      'Warehouse staff see stock and dispatch queues only; owners and accounts see margins, supplier prices, and recovery reports. Sensitive updates always require human confirmation.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Do we have to replace our current ERP or Excel sheets to use AI agents?',
+    answer:
+      'No. We connect to the databases, ERPs, accounting systems, or structured spreadsheets you already use, starting with read-only lookups and document extraction before adding approval-gated write workflows.',
+  },
+  {
+    question: 'Can this run inside our warehouse or head office so stock and pricing data stays private?',
+    answer:
+      'Yes. You can deploy it on-premise on your own office/warehouse server (Model 1) so AI processing stays inside your network, or run it on a dedicated Managed Isolated-Tenant stack operated by InvigoSol (Model 2).',
+  },
+  {
+    question: 'Can our staff ask questions in Urdu or Roman Urdu?',
+    answer:
+      'Yes. We configure prompts and test sets for English, Urdu, and Roman Urdu mixed with your exact SKU codes and local trade terminology.',
+  },
+  {
+    question: 'How fast can we launch a first warehouse AI workflow?',
+    answer:
+      'We typically start with one high-value workflow — such as live stock Q&A plus daily owner briefings, or supplier invoice/GRN extraction — and deliver a measured pilot on your real data in four to eight weeks.',
+  },
+];
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Warehouse & Distribution AI Agents',
+  serviceType: 'AI Automation for Warehouses and Distribution',
+  description:
+    'Custom private AI agents for warehouses, wholesalers, and distributors: live inventory queries, invoice and GRN extraction, ERP integration, and daily owner briefings.',
+  provider: { '@id': `${company.siteUrl}/#organization` },
+  areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'Worldwide'],
+  url: `${company.siteUrl}/solutions/warehouse-distribution-ai/`,
+};
+---
+
+<BaseLayout
+  title="AI Agents for Warehouses, Inventory & Distribution | InvigoSol"
+  description="Private AI agents for warehouses, wholesalers, and distributors in Pakistan and worldwide. Query live stock, parse invoices & GRNs, automate ERP workflows, and get daily owner briefings."
+  canonicalPath="/solutions/warehouse-distribution-ai/"
+  jsonLd={[serviceJsonLd]}
+>
+  <PageHero
+    eyebrow="Industry Solution · Warehouses & Distribution"
+    title="A private AI brain for your warehouse, stock, and operations"
+    subtitle="Stop chasing managers on phone calls and digging through spreadsheets. Deploy custom AI agents — on-premise in your office or managed in a dedicated private tenant — connected directly to your inventory, invoices, and ERP."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Solutions', href: '/solutions/' },
+      { label: 'Warehouse & Distribution AI' },
+    ]}
+  >
+    <div class="mt-9 flex flex-col sm:flex-row gap-3">
+      <Button href="/contact/" size="lg">
+        Book a warehouse AI consultation <ArrowRight class="h-5 w-5" />
+      </Button>
+      <Button href="/solutions/private-ai-on-premise/" variant="outline-white" size="lg">
+        See on-premise option
+      </Button>
+    </div>
+  </PageHero>
+
+  <!-- Problem / Reality -->
+  <section class="py-20 sm:py-24">
+    <Container>
+      <div class="grid gap-12 lg:grid-cols-2 items-center">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary-600">Built for real operations</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-neutral-950">Turn scattered stock sheets, bills, and WhatsApp updates into instant answers</h2>
+          <p class="mt-5 text-lg text-neutral-700 leading-relaxed">
+            Warehouses, wholesalers, distributors, and trading houses lose hours every day to the same bottlenecks:
+            checking stock across branches, manually typing supplier invoices and GRNs into accounting software, chasing
+            dispatch updates, and waiting until month-end to see dead stock or overdue balances.
+          </p>
+          <p class="mt-4 text-lg text-neutral-700 leading-relaxed">
+            InvigoSol builds a private AI layer over the systems you already run — keeping your pricing, margins, and
+            customer lists private while giving owners and managers fast, verified answers and automated drafts.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-ink-950 text-white p-7 sm:p-8 border border-white/10">
+          <p class="text-xs font-semibold uppercase tracking-wider text-primary-400">Example daily agent interactions</p>
+          <div class="mt-5 space-y-4">
+            <div class="rounded-2xl bg-white/[0.05] p-4">
+              <p class="text-xs text-neutral-400">Owner · Morning query</p>
+              <p class="mt-1 text-sm font-medium text-white">“Which SKUs in Lahore Warehouse B have less than 10 days of stock left?”</p>
+              <p class="mt-2 text-xs text-primary-300">Agent queries live inventory DB → lists 7 SKUs with last supplier rate and offers to draft POs for approval.</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.05] p-4">
+              <p class="text-xs text-neutral-400">Accounts · Supplier invoice PDF</p>
+              <p class="mt-1 text-sm font-medium text-white">GRN #4821 uploaded · 24 line items parsed in seconds</p>
+              <p class="mt-2 text-xs text-accent-300">Flagged 1 quantity mismatch vs PO #1194 → held for human review before posting.</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.05] p-4">
+              <p class="text-xs text-neutral-400">Deployment choice</p>
+              <p class="mt-1 text-xs text-neutral-300">Runs <strong class="text-white">on-premise in your office</strong> or on a <strong class="text-white">Managed Isolated-Tenant</strong> stack operated by InvigoSol.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Workflows Grid -->
+  <section class="py-20 sm:py-24 bg-neutral-50">
+    <Container>
+      <SectionHeading
+        eyebrow="Custom agent jobs"
+        title="Practical workflows we configure first"
+        subtitle="Start with one high-impact workflow, measure time saved, then expand."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {workflows.map(({ icon: WfIcon, title, description }) => (
+          <div class="rounded-2xl border border-neutral-200 bg-white p-7">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+              <WfIcon class="h-5 w-5" />
+            </div>
+            <h3 class="text-lg font-bold text-neutral-950">{title}</h3>
+            <p class="mt-2 text-sm text-neutral-600 leading-relaxed">{description}</p>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Deployment Choice -->
+  <section class="py-20 sm:py-24">
+    <Container>
+      <SectionHeading eyebrow="Flexible deployment" title="Run it on-premise or fully managed" />
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <div class="rounded-3xl border border-neutral-200 p-8">
+          <p class="text-xs font-semibold uppercase tracking-widest text-primary-700">Option A · On-Premise</p>
+          <h3 class="mt-2 text-2xl font-bold text-neutral-950">Runs in your office or warehouse</h3>
+          <ul class="mt-5 space-y-3 text-sm text-neutral-700">
+            <li class="flex items-start gap-2.5"><CheckCircle2 class="h-4 w-4 text-primary-600 mt-0.5 shrink-0" /><span>Local open-weight LLM on your own hardware</span></li>
+            <li class="flex items-start gap-2.5"><CheckCircle2 class="h-4 w-4 text-primary-600 mt-0.5 shrink-0" /><span>Zero monthly USD token bills</span></li>
+            <li class="flex items-start gap-2.5"><CheckCircle2 class="h-4 w-4 text-primary-600 mt-0.5 shrink-0" /><span>Direct LAN access to on-premise ERP and stock databases</span></li>
+          </ul>
+          <div class="mt-7">
+            <Button href="/solutions/private-ai-on-premise/" variant="outline">Learn about On-Premise AI <ArrowRight class="h-4 w-4" /></Button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-neutral-200 bg-neutral-50 p-8">
+          <p class="text-xs font-semibold uppercase tracking-widest text-primary-700">Option B · Managed Isolated-Tenant</p>
+          <h3 class="mt-2 text-2xl font-bold text-neutral-950">We run your private stack for you</h3>
+          <ul class="mt-5 space-y-3 text-sm text-neutral-700">
+            <li class="flex items-start gap-2.5"><CheckCircle2 class="h-4 w-4 text-primary-600 mt-0.5 shrink-0" /><span>Dedicated containerised portal &amp; isolated database</span></li>
+            <li class="flex items-start gap-2.5"><CheckCircle2 class="h-4 w-4 text-primary-600 mt-0.5 shrink-0" /><span>Connect your own API keys (BYOK) or managed inference</span></li>
+            <li class="flex items-start gap-2.5"><CheckCircle2 class="h-4 w-4 text-primary-600 mt-0.5 shrink-0" /><span>No local server maintenance or DevOps hiring required</span></li>
+          </ul>
+          <div class="mt-7">
+            <Button href="/solutions/managed-ai-agents/" variant="outline">Learn about Managed AI <ArrowRight class="h-4 w-4" /></Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <FaqSection faqs={faqs} title="Warehouse AI: common questions" class="bg-neutral-50" />
+
+  <CTASection
+    title="Ready to automate your warehouse or distribution workflows?"
+    subtitle="Tell us what ERP, sheets, or invoice workflows slow your team down — we will map a practical first pilot."
+  />
+</BaseLayout>

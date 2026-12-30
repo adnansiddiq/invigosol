@@ -45,7 +45,7 @@ const appJsonLd = {
 <BaseLayout
   title={product.meta.title}
   description={product.meta.description}
-  canonicalPath={`/products/${product.slug}`}
+  canonicalPath={`/products/${product.slug}/`}
   ogType="product"
   jsonLd={[appJsonLd]}
 >
@@ -55,7 +55,7 @@ const appJsonLd = {
     subtitle={product.description}
     breadcrumbs={[
       { label: 'Home', href: '/' },
-      { label: 'Products', href: '/products' },
+      { label: 'Products', href: '/products/' },
       { label: product.name },
     ]}
   >

@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/shared/Container.astro';
+import PageHero from '../../components/shared/PageHero.astro';
+import DeploymentModelsSection from '../../components/home/DeploymentModelsSection.astro';
+import CTASection from '../../components/home/CTASection.astro';
+import Button from '../../components/shared/Button.astro';
+import { company } from '../../data/company';
+import { Warehouse, BookOpen, ArrowRight } from '@lucide/astro';
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'InvigoSol AI Deployment Models & Solutions',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Private & On-Premise AI Agent Setup',
+      url: `${company.siteUrl}/solutions/private-ai-on-premise/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Managed Isolated-Tenant AI Agents',
+      url: `${company.siteUrl}/solutions/managed-ai-agents/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Warehouse & Distribution AI Agents',
+      url: `${company.siteUrl}/solutions/warehouse-distribution-ai/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 4,
+      name: 'On-Premise vs Managed vs Cloud AI Guide',
+      url: `${company.siteUrl}/guides/on-premise-vs-managed-vs-cloud-ai/`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="AI Deployment Models & Business Solutions | InvigoSol"
+  description="Deploy private AI agents in your office, run a fully managed isolated-tenant agent stack, automate warehouse operations, or start with BizAgent."
+  canonicalPath="/solutions/"
+  jsonLd={[itemListJsonLd]}
+>
+  <PageHero
+    eyebrow="Solutions"
+    title="Private AI brains and custom agents, deployed your way"
+    subtitle="Every organization has different privacy rules, hardware, and IT capacity. Choose on-premise, managed isolated-tenant, or our ready-to-use SaaS product — built on the same production-tested engineering."
+    breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Solutions' }]}
+  />
+
+  <DeploymentModelsSection showGuideLink={false} />
+
+  <!-- Featured Industry Solution + Decision Guide -->
+  <section class="py-20 sm:py-24 bg-neutral-50">
+    <Container>
+      <div class="grid gap-6 lg:grid-cols-2">
+        <article class="rounded-3xl border border-neutral-200 bg-white p-8 sm:p-10 flex flex-col">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+            <Warehouse class="h-6 w-6" />
+          </span>
+          <p class="mt-6 text-xs font-semibold uppercase tracking-widest text-primary-700">Industry Blueprint</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-neutral-950">Warehouse &amp; Distribution AI Agents</h2>
+          <p class="mt-4 text-neutral-600 leading-relaxed flex-1">
+            Turn scattered stock sheets, invoices, GRNs, dispatch logs, and ERP data into a private company brain. Let managers
+            check stock, flag reorder alerts, parse supplier bills, and send daily owner briefings — on-premise or managed.
+          </p>
+          <div class="mt-8">
+            <Button href="/solutions/warehouse-distribution-ai/">
+              Explore warehouse AI <ArrowRight class="h-4 w-4" />
+            </Button>
+          </div>
+        </article>
+
+        <article class="rounded-3xl border border-neutral-200 bg-white p-8 sm:p-10 flex flex-col">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+            <BookOpen class="h-6 w-6" />
+          </span>
+          <p class="mt-6 text-xs font-semibold uppercase tracking-widest text-primary-700">Decision Guide</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-neutral-950">On-Premise vs. Managed Private AI vs. Cloud SaaS</h2>
+          <p class="mt-4 text-neutral-600 leading-relaxed flex-1">
+            A practical breakdown for business owners and IT leads comparing data control, hardware requirements, BYOK API keys,
+            ongoing maintenance, and realistic budgets across all three options.
+          </p>
+          <div class="mt-8">
+            <Button href="/guides/on-premise-vs-managed-vs-cloud-ai/" variant="outline">
+              Read the guide <ArrowRight class="h-4 w-4" />
+            </Button>
+          </div>
+        </article>
+      </div>
+    </Container>
+  </section>
+
+  <CTASection />
+</BaseLayout>

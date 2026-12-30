@@ -1,0 +1,33 @@
+# InvigoSol
+
+> AI-native technology company headquartered in Lahore, Pakistan, serving businesses across Pakistan, the Gulf (UAE, Saudi Arabia), and worldwide. InvigoSol builds private on-premise organizational AI brains, managed isolated-tenant AI agent setups, custom MCP integrations, WhatsApp Business Cloud API systems, and operates BizAgent (bizagent.pk).
+
+## Company & Contact
+- Legal Entity: InvigoSol
+- Headquarters: 888 Street 02 Tulip Overseas, Park View City, Lahore, 53800, Pakistan
+- Website: https://invigosol.com/
+- Email: hello@invigosol.com
+- Phone / WhatsApp: +92 321 7064275
+
+## Three Deployment Models
+1. **Private / On-Premise AI Agent Setup ("Runs in your office")**: https://invigosol.com/solutions/private-ai-on-premise/
+   - Deployed on client office/warehouse servers or private VPC using open-weight LLMs (vLLM, Ollama, MLX), private RAG/vector search (pgvector/Qdrant), MCP connectors, and human approval gates. AI processing stays on client premises; external channels like WhatsApp or email are optional. Hardware sizing and installation advisory only (client procures hardware).
+2. **Managed Isolated-Tenant / Hybrid AI Agent Setup ("We run it for you")**: https://invigosol.com/solutions/managed-ai-agents/
+   - Dedicated single-tenant agent workspace hosted, updated, backed up, and monitored by InvigoSol (isolated web portal, agent engine, and vector database per organization — zero shared customer data). Supports BYOK (client API keys for OpenAI, Anthropic, Gemini, or private endpoints) or managed inference.
+3. **BizAgent (Ready-Made WhatsApp + Email AI SaaS)**: https://invigosol.com/products/bizagent/ (https://bizagent.pk/)
+   - Official Meta WhatsApp Business Cloud API + Coexistence, shared WhatsApp & Email team inbox, CRM, and English, Urdu & Roman Urdu AI assistant.
+
+## Key Solutions & Guides
+- Solutions Overview: https://invigosol.com/solutions/
+- Warehouse & Distribution AI Agents: https://invigosol.com/solutions/warehouse-distribution-ai/
+- Decision Guide — On-Premise vs Managed vs Cloud AI: https://invigosol.com/guides/on-premise-vs-managed-vs-cloud-ai/
+
+## Core Engineering Services
+- AI Agent Development: https://invigosol.com/services/agent-development/
+- Generative AI & LLM Development: https://invigosol.com/services/ai-driven-development/
+- AI Business Process Automation: https://invigosol.com/services/ai-automation/
+- WhatsApp Business API & Meta Integration: https://invigosol.com/services/whatsapp-business-integration/
+- SaaS & Product Engineering: https://invigosol.com/services/product-management/
+- DevOps, Cloud & MLOps: https://invigosol.com/services/devops-management/
+- Software Architecture & AI Readiness: https://invigosol.com/services/architecture-design/
+- Managed IT, Cloud & Cybersecurity: https://invigosol.com/services/it-services/

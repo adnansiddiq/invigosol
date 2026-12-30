@@ -1,7 +1,7 @@
 # InvigoSol.com: Site Reference
 
-> The current reference for how the site is built and maintained. Last updated 2026-10-14 (orange rebrand,
-> services refresh, BizAgent product, Meta-ready legal pages).
+> The current reference for how the site is built and maintained. Last updated 2026-12-30 (3-model AI deployment
+> positioning, solutions & comparison guide, structured Lahore schema, trailing-slash normalization, working contact flow).
 >
 > `implementation-plan.md` is the original v1 build plan and is kept for history. `site-content.md` describes page
 > content. When code and docs disagree, the data files in `src/data/` win.
@@ -10,17 +10,21 @@
 
 ## 1. What the site is
 
-- Public marketing site for **InvigoSol** at `https://www.invigosol.com`.
-- Astro 6 static site with Tailwind CSS 4 and Lucide icons. No backend. The contact form posts to Formspree.
-- It lists InvigoSol's services and products (currently **BizAgent**). It is also the business website Meta checks
-  when verifying InvigoSol as a **Meta Tech Provider** for the BizAgent app.
+- Public marketing site for **InvigoSol** at `https://invigosol.com/` (`www.invigosol.com` permanently `301`-redirects to apex).
+- Astro 6 static site (`trailingSlash: 'always'`) with Tailwind CSS 4 and Lucide icons. Hosted behind AWS ALB → Nginx (`/etc/nginx/sites-available/invigosol.com`, `/home/ubuntu/invigosol/dist`). Contact form supports instant WhatsApp/Email routing or Formspree when `company.formspreeId` is set.
+- It presents InvigoSol's three AI deployment models (Private On-Premise, Managed Isolated-Tenant / Hybrid BYOK, and BizAgent SaaS), eight engineering services, and verified legal pages for Meta Business Manager and Safepay.
 
 ## 2. Pages
 
 | Route | Source | Notes |
 |---|---|---|
-| `/` | `src/pages/index.astro` | Hero, services grid, BizAgent spotlight, why us + process, FAQ, CTA |
-| `/about` | `src/pages/about.astro` | Story, mission/vision, values, BizAgent spotlight |
+| `/` | `src/pages/index.astro` | Hero, 3-model deployment strip, services grid, BizAgent spotlight, why us + process, FAQ, CTA |
+| `/solutions/` | `src/pages/solutions/index.astro` | 3 deployment models overview, Warehouse AI blueprint, comparison guide |
+| `/solutions/private-ai-on-premise/` | `src/pages/solutions/private-ai-on-premise.astro` | Model 1: Private & On-Premise AI Brain Setup |
+| `/solutions/managed-ai-agents/` | `src/pages/solutions/managed-ai-agents.astro` | Model 2: Managed Isolated-Tenant & Hybrid BYOK AI Agents |
+| `/solutions/warehouse-distribution-ai/` | `src/pages/solutions/warehouse-distribution-ai.astro` | Vertical solution: Warehouse, Inventory & Distribution AI Agents |
+| `/guides/on-premise-vs-managed-vs-cloud-ai/` | `src/pages/guides/on-premise-vs-managed-vs-cloud-ai.astro` | Decision guide comparing all 3 deployment models (`Article` JSON-LD) |
+| `/about/` | `src/pages/about.astro` | Story, mission/vision, values, BizAgent spotlight |
 | `/services` | `src/pages/services/index.astro` | Two groups: "AI & automation" and "Engineering & cloud" |
 | `/services/<slug>` | `src/pages/services/[slug].astro` | One page per entry in `services.ts` |
 | `/products` | `src/pages/products/index.astro` | One card per entry in `products.ts` |

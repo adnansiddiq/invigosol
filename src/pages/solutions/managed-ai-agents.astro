@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/shared/Container.astro';
+import PageHero from '../../components/shared/PageHero.astro';
+import SectionHeading from '../../components/shared/SectionHeading.astro';
+import Button from '../../components/shared/Button.astro';
+import FaqSection from '../../components/shared/FaqSection.astro';
+import CTASection from '../../components/home/CTASection.astro';
+import { company } from '../../data/company';
+import { ArrowRight, CloudCog, ShieldCheck, KeyRound, Workflow, Layers, Activity, CheckCircle2 } from '@lucide/astro';
+
+const capabilities = [
+  {
+    icon: Layers,
+    title: 'Isolated single-tenant workspace',
+    description:
+      'Every client receives a dedicated containerised web portal, agent engine, and isolated database (including vector memory) — your documents and conversations are never mixed into a shared database.',
+  },
+  {
+    icon: KeyRound,
+    title: 'Bring Your Own Key (BYOK) or managed inference',
+    description:
+      'Connect your organization’s own official API keys (OpenAI, Anthropic, Google Gemini, or private OpenAI-compatible endpoints) with usage caps — or let us provision managed model routing.',
+  },
+  {
+    icon: Workflow,
+    title: 'Custom configured jobs & MCP tools',
+    description:
+      'We configure agents around your real operations: scheduled morning briefings, ERP/spreadsheet lookups, inbox triage, document extraction, and WhatsApp or email workflows with approval gates.',
+  },
+  {
+    icon: CloudCog,
+    title: 'Zero server or DevOps burden',
+    description:
+      'InvigoSol handles provisioning, TLS/reverse-proxy hardening, container updates, encrypted backups, and uptime monitoring so your team focuses on business outcomes.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Least-privilege security & audit trails',
+    description:
+      'Internal tool proxies stay off the public internet, credentials are encrypted at rest, and every agent action and approval decision is logged for review.',
+  },
+  {
+    icon: Activity,
+    title: 'Full data portability (no lock-in)',
+    description:
+      'Your knowledge base, prompts, workflow configs, and logs remain yours. Export your data or migrate your tenant stack to your own infrastructure whenever you decide.',
+  },
+];
+
+const steps = [
+  {
+    step: '01',
+    title: 'Scope & region selection',
+    description: 'We map your custom agent jobs, choose your hosting region and model setup (BYOK API keys or managed), and agree on success metrics.',
+  },
+  {
+    step: '02',
+    title: 'Dedicated tenant provisioning',
+    description: 'InvigoSol deploys your isolated portal, agent runtime, and database with encrypted credentials, backups, and monitoring.',
+  },
+  {
+    step: '03',
+    title: 'Connect tools & custom jobs',
+    description: 'We integrate your documents, spreadsheets, ERP/CRM, email, or WhatsApp and test every job against real scenarios.',
+  },
+  {
+    step: '04',
+    title: 'Ongoing managed operations',
+    description: 'We maintain uptime, security patches, model updates, and new workflow additions on a predictable scoped retainer.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How is a Managed Isolated-Tenant setup different from a normal shared SaaS chatbot?',
+    answer:
+      'In a standard multi-tenant SaaS tool, many companies share one application and one database with fixed generic features. In our Managed Isolated-Tenant model, your organization gets its own dedicated application instance, its own isolated database and vector memory, and custom agent jobs built around your workflows — all operated by InvigoSol.',
+  },
+  {
+    question: 'How does "Connect Your Own Agent Account" (BYOK) work securely?',
+    answer:
+      'We connect using your organization’s official provider API keys (never personal consumer account passwords), stored encrypted inside your dedicated tenant. Your model billing stays directly on your provider account under your provider’s API terms, and we add spending caps and audit logs.',
+  },
+  {
+    question: 'Where is our dedicated tenant hosted?',
+    answer:
+      'Hosting region is selected during project scoping based on your latency and data-residency preferences — we can deploy on isolated regional cloud servers or inside your own cloud account.',
+  },
+  {
+    question: 'Can we move from Managed Isolated-Tenant to On-Premise later?',
+    answer:
+      'Yes. Because each tenant runs in clean containerised components with standard databases and MCP connectors, you can export your data or transition to on-premise hardware later without rebuilding from scratch.',
+  },
+];
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Managed Isolated-Tenant AI Agent Setup',
+  serviceType: 'Managed Private AI Agent Platform',
+  description:
+    'Fully managed, isolated single-tenant AI agent workspaces with BYOK API key support, custom MCP tool integrations, and end-to-end server operations by InvigoSol.',
+  provider: { '@id': `${company.siteUrl}/#organization` },
+  areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'Worldwide'],
+  url: `${company.siteUrl}/solutions/managed-ai-agents/`,
+};
+---
+
+<BaseLayout
+  title="Managed Isolated-Tenant AI Agents & Hybrid BYOK Setup | InvigoSol"
+  description="Get a dedicated, isolated AI agent workspace hosted and managed by InvigoSol. Connect your own API keys (BYOK), automate custom business jobs, and skip server management."
+  canonicalPath="/solutions/managed-ai-agents/"
+  jsonLd={[serviceJsonLd]}
+>
+  <PageHero
+    eyebrow="Model 2 · We run it for you"
+    title="Managed isolated-tenant AI agents — zero server headaches"
+    subtitle="Get the privacy of a dedicated single-tenant AI brain and custom configured business agents while InvigoSol handles provisioning, security, backups, updates, and monitoring end to end."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Solutions', href: '/solutions/' },
+      { label: 'Managed AI Agents' },
+    ]}
+  >
+    <div class="mt-9 flex flex-col sm:flex-row gap-3">
+      <Button href="/contact/" size="lg">
+        Request a scoped pilot <ArrowRight class="h-5 w-5" />
+      </Button>
+      <Button href="/guides/on-premise-vs-managed-vs-cloud-ai/" variant="outline-white" size="lg">
+        Compare with on-premise
+      </Button>
+    </div>
+  </PageHero>
+
+  <!-- Overview -->
+  <section class="py-20 sm:py-24">
+    <Container>
+      <div class="grid gap-12 lg:grid-cols-2 items-start">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-widest text-primary-600">Private isolation without the IT burden</p>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-neutral-950">Dedicated infrastructure for your business, operated by our engineers</h2>
+          <p class="mt-5 text-lg text-neutral-700 leading-relaxed">
+            Most growing companies want custom AI agents that connect to their ERP, spreadsheets, inbox, and WhatsApp —
+            with strict isolation between their business data and anyone else’s — but do not want to buy GPU hardware or
+            maintain Linux servers, containers, SSL certificates, and database backups.
+          </p>
+          <p class="mt-4 text-lg text-neutral-700 leading-relaxed">
+            InvigoSol deploys a dedicated single-tenant stack exclusively for your organization. Connect your own API keys
+            (BYOK) for frontier models or use managed inference, run custom jobs configured for your team, and let us keep
+            everything fast, updated, and backed up.
+          </p>
+        </div>
+
+        <div class="rounded-3xl border border-neutral-200 bg-neutral-50 p-8">
+          <h3 class="text-xl font-bold text-neutral-950">Included in every managed tenant</h3>
+          <ul class="mt-6 space-y-4 text-sm text-neutral-700">
+            <li class="flex items-start gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary-600 shrink-0 mt-0.5" />
+              <span><strong>Dedicated single-tenant isolation:</strong> Separate app container, agent engine, and database per organization.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary-600 shrink-0 mt-0.5" />
+              <span><strong>Hybrid BYOK flexibility:</strong> Plug in your own OpenAI, Anthropic, or Gemini API keys — or private model endpoints — with spending guardrails.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary-600 shrink-0 mt-0.5" />
+              <span><strong>Custom business jobs:</strong> Built around your real workflows, not generic one-size-fits-all chat prompts.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary-600 shrink-0 mt-0.5" />
+              <span><strong>Scoped deployment &amp; clean exit:</strong> Hosting region, support hours, and data export rights agreed upfront in your Statement of Work.</span>
+            </li>
+          </ul>
+          <p class="mt-6 pt-5 border-t border-neutral-200 text-xs text-neutral-500">
+            Need AI processing strictly inside your physical building? See <a href="/solutions/private-ai-on-premise/" class="font-semibold text-primary-700 underline">Private / On-Premise AI</a>.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="py-20 sm:py-24 bg-neutral-50">
+    <Container>
+      <SectionHeading
+        eyebrow="Managed platform capabilities"
+        title="Engineered for production reliability"
+        subtitle="The same isolated-tenant architecture patterns we use to operate production AI systems."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {capabilities.map(({ icon: CapIcon, title, description }) => (
+          <div class="rounded-2xl border border-neutral-200 bg-white p-7">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+              <CapIcon class="h-5 w-5" />
+            </div>
+            <h3 class="text-lg font-bold text-neutral-950">{title}</h3>
+            <p class="mt-2 text-sm text-neutral-600 leading-relaxed">{description}</p>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Process -->
+  <section class="py-20 sm:py-24">
+    <Container>
+      <SectionHeading eyebrow="How we onboard" title="From discovery to a live managed tenant" />
+      <ol class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s) => (
+          <li class="rounded-2xl border border-neutral-200 p-6">
+            <span class="font-[family-name:var(--font-brand)] text-4xl font-extrabold italic text-primary-500">{s.step}</span>
+            <h3 class="mt-2 text-lg font-bold text-neutral-950">{s.title}</h3>
+            <p class="mt-1 text-sm text-neutral-600 leading-relaxed">{s.description}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+
+  <FaqSection faqs={faqs} title="Managed AI agents: common questions" class="bg-neutral-50" />
+
+  <CTASection
+    title="Want private AI agents without managing servers?"
+    subtitle="Book a consultation to scope a dedicated isolated-tenant pilot tailored to your team's workflows and tools."
+  />
+</BaseLayout>

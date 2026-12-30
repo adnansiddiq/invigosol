@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/home/HeroSection.astro';
+import DeploymentModelsSection from '../components/home/DeploymentModelsSection.astro';
 import ServicesOverview from '../components/home/ServicesOverview.astro';
 import ProductsSpotlight from '../components/home/ProductsSpotlight.astro';
 import WhyChooseUs from '../components/home/WhyChooseUs.astro';
@@ -12,7 +13,7 @@ const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: company.name,
-  url: company.siteUrl,
+  url: `${company.siteUrl}/`,
   publisher: { '@id': `${company.siteUrl}/#organization` },
 };
 
@@ -20,33 +21,39 @@ const faqs = [
   {
     question: 'What does InvigoSol do?',
     answer:
-      'InvigoSol is an AI-native technology company. We build AI agents, generative AI and LLM applications, AI automation, WhatsApp Business API integrations, SaaS products and the cloud and DevOps platforms they run on. We also make BizAgent, a WhatsApp and email monitoring app for business owners.',
+      'InvigoSol is an AI-native technology company headquartered in Lahore, Pakistan, serving businesses across Pakistan, the Gulf, and worldwide. We deploy private on-premise organizational AI brains, managed isolated-tenant AI agent workspaces, custom MCP & ERP automations, WhatsApp Business Cloud API integrations, and we operate BizAgent (bizagent.pk).',
   },
   {
-    question: 'Which industries do you work with?',
+    question: 'Can you set up an AI system inside our office or warehouse without sending our data to public cloud AI?',
     answer:
-      'Any business where customer conversations, documents or repetitive back-office work slow the team down: SaaS, e-commerce, clinics and labs, real estate, travel and professional services. We work remotely with clients in Pakistan, the Gulf and beyond.',
+      'Yes. Our Private / On-Premise model installs local open-weight models, private document search, and custom agent workflows directly on your own office hardware or private VPC so AI processing stays inside your network. External integrations like WhatsApp or email are completely optional.',
+  },
+  {
+    question: 'What if we want private AI agents without buying servers or hiring IT staff?',
+    answer:
+      'Our Managed Isolated-Tenant model gives your organization its own dedicated containerised portal, agent engine, and isolated database operated end to end by InvigoSol — with support for your own official API keys (BYOK) or managed inference.',
+  },
+  {
+    question: 'Which industries and regions do you work with?',
+    answer:
+      'We work with warehouses, distributors, manufacturers, exporters, clinics, e-commerce brands, real estate, and SaaS teams across Pakistan (Lahore, Karachi, Islamabad, and beyond), the UAE, Saudi Arabia, and international clients remotely.',
   },
   {
     question: 'How quickly can we start?',
     answer:
-      'After a free discovery call we send a scoped proposal within a few days. Most first phases start within two weeks and deliver a working pilot in four to eight weeks.',
-  },
-  {
-    question: 'Do you work with our existing team?',
-    answer:
-      'Yes. We can deliver end to end, or work alongside your engineers with shared code, reviews and documentation so your team owns the result.',
+      'After a free 30-minute consultation we send a scoped proposal within a few days. Most custom agent pilots go live on your real workflows within four to eight weeks, and BizAgent workspaces can start the same day.',
   },
 ];
 ---
 
 <BaseLayout
-  title="InvigoSol | AI Agent Development & AI Automation Company"
-  description="InvigoSol builds AI agents, LLM apps, AI automation and WhatsApp Business API integrations, plus the cloud platforms they run on. Makers of BizAgent."
+  title="InvigoSol | Private AI & Custom AI Agents Company in Pakistan"
+  description="InvigoSol builds private on-premise AI brains, managed isolated-tenant AI agents, warehouse & ERP automation, and WhatsApp Business API integrations from Lahore, Pakistan for clients worldwide."
   canonicalPath="/"
   jsonLd={[websiteJsonLd]}
 >
   <HeroSection />
+  <DeploymentModelsSection />
   <ServicesOverview />
   <ProductsSpotlight />
   <WhyChooseUs />

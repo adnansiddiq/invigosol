@@ -27,14 +27,14 @@ const sections = [
   heading="Privacy Policy"
   description="How InvigoSol collects, uses and protects personal data on its website, in client services and in apps that use Meta's WhatsApp Business Platform and Facebook Login for Business."
   intro="This policy explains what personal data InvigoSol collects, why, who we share it with and the choices you have, including for data we receive through Meta's platforms."
-  canonicalPath="/privacy"
+  canonicalPath="/privacy/"
   sections={sections}
 >
   <h2 id="who-we-are">1. Who we are</h2>
   <p>
     {company.legalName} ("InvigoSol", "we", "us") is a technology company that builds AI, software and messaging
     solutions for businesses and operates its own software products, including
-    <a href="/products/bizagent">BizAgent</a>. For the personal data described in this policy, {company.legalName} is
+    <a href="/products/bizagent/">BizAgent</a>. For the personal data described in this policy, {company.legalName} is
     the data controller unless section 2 says otherwise.
   </p>
   <LegalEntity />
@@ -163,8 +163,13 @@ const sections = [
   <ul>
     <li><strong>Meta Platforms</strong>, which provides the WhatsApp Business Platform and Facebook Login;</li>
     <li><strong>cloud hosting and infrastructure providers</strong> that store and process data for us;</li>
-    <li><strong>AI model providers</strong>, where an app uses AI features, under terms that do not allow them to train on the data;</li>
-    <li><strong>email and form providers</strong> (such as Formspree for the contact form) that deliver messages to us;</li>
+    <li>
+      <strong>AI model providers</strong>, where an app or managed agent uses AI features, under provider API terms that
+      do not allow them to train on the data. Where a client connects their own AI provider API keys (BYOK — official
+      API keys only, never personal consumer logins), processing with that provider is governed by the client’s own
+      agreement with that provider;
+    </li>
+    <li><strong>email, WhatsApp and form providers</strong> (such as Formspree when enabled for the contact form) that deliver enquiries to us;</li>
     <li><strong>professional advisers and authorities</strong> where the law requires it or to protect our legal rights.</li>
   </ul>
   <p>
@@ -200,7 +205,7 @@ const sections = [
   <h2 id="deletion">11. Deleting your data</h2>
   <p>
     You can ask us to delete your data at any time. Step-by-step instructions, including how to remove our apps from your
-    Facebook account, are on our <a href="/data-deletion">data deletion page</a>. For BizAgent, see
+    Facebook account, are on our <a href="/data-deletion/">data deletion page</a>. For BizAgent, see
     <a href="https://bizagent.pk/data-deletion/">bizagent.pk/data-deletion</a>.
   </p>
 

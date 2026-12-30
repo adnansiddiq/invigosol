@@ -8,6 +8,11 @@ import {
   GitBranch,
   Building2,
   ShieldCheck,
+  Server,
+  CloudCog,
+  Warehouse,
+  BookOpen,
+  Lock,
 } from '@lucide/astro';
 
 interface Props {
@@ -15,7 +20,21 @@ interface Props {
   class?: string;
 }
 
-const icons = { Bot, Sparkles, Workflow, MessageCircle, Rocket, GitBranch, Building2, ShieldCheck };
+const icons = {
+  Bot,
+  Sparkles,
+  Workflow,
+  MessageCircle,
+  Rocket,
+  GitBranch,
+  Building2,
+  ShieldCheck,
+  Server,
+  CloudCog,
+  Warehouse,
+  BookOpen,
+  Lock,
+};
 
 const { name, class: className } = Astro.props;
 const Component = icons[name as keyof typeof icons] ?? Sparkles;

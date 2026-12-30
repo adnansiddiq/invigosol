@@ -14,6 +14,11 @@ interface Props {
 
 const { items, tone = 'light' } = Astro.props;
 
+function normalizeHref(href: string): string {
+  if (href === '/' || href.endsWith('/')) return href;
+  return `${href}/`;
+}
+
 const jsonLdData = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -21,7 +26,7 @@ const jsonLdData = {
     '@type': 'ListItem',
     position: index + 1,
     name: item.label,
-    ...(item.href ? { item: `${company.siteUrl}${item.href}` } : {}),
+    ...(item.href ? { item: `${company.siteUrl}${normalizeHref(item.href)}` } : {}),
   })),
 };
 ---
@@ -32,7 +37,7 @@ const jsonLdData = {
       <li class="flex items-center gap-2">
         {index > 0 && <span aria-hidden="true">/</span>}
         {item.href ? (
-          <a href={item.href} class:list={['transition-colors', tone === 'dark' ? 'hover:text-white' : 'hover:text-primary-700']}>
+          <a href={normalizeHref(item.href)} class:list={['transition-colors', tone === 'dark' ? 'hover:text-white' : 'hover:text-primary-700']}>
             {item.label}
           </a>
         ) : (

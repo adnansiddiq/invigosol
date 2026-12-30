@@ -1,9 +1,22 @@
 ---
 import Button from '../shared/Button.astro';
 import { services } from '../../data/services';
+import { company } from '../../data/company';
+import { MessageCircle, Mail } from '@lucide/astro';
+
+const hasFormspree = Boolean(company.formspreeId && company.formspreeId.trim().length > 0);
+const formAction = hasFormspree ? `https://formspree.io/f/${company.formspreeId}` : `mailto:${company.email}`;
 ---
 
-<form action="https://formspree.io/f/FORMSPREE_FORM_ID" method="POST" class="space-y-6">
+<form
+  id="contact-enquiry-form"
+  action={formAction}
+  method="POST"
+  data-has-formspree={hasFormspree ? 'true' : 'false'}
+  data-whatsapp-number={company.whatsappNumber}
+  data-email={company.email}
+  class="space-y-6"
+>
   <!-- Name -->
   <div>
     <label for="name" class="block text-sm font-medium text-neutral-700 mb-1">Your Name</label>
@@ -12,7 +25,7 @@ import { services } from '../../data/services';
       id="name"
       name="name"
       required
-      placeholder="John Doe"
+      placeholder="e.g. Bilal Ahmed"
       class="w-full min-h-[44px] px-4 py-3 border border-neutral-300 rounded-xl text-neutral-900 placeholder:text-neutral-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
     />
   </div>
@@ -25,36 +38,36 @@ import { services } from '../../data/services';
       id="email"
       name="email"
       required
-      placeholder="john@company.com"
+      placeholder="you@company.com"
       class="w-full min-h-[44px] px-4 py-3 border border-neutral-300 rounded-xl text-neutral-900 placeholder:text-neutral-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
     />
   </div>
 
   <!-- Company -->
   <div>
-    <label for="company" class="block text-sm font-medium text-neutral-700 mb-1">Company Name</label>
+    <label for="company" class="block text-sm font-medium text-neutral-700 mb-1">Company / Organization</label>
     <input
       type="text"
       id="company"
       name="company"
-      placeholder="Acme Inc."
+      placeholder="Your business or warehouse name"
       class="w-full min-h-[44px] px-4 py-3 border border-neutral-300 rounded-xl text-neutral-900 placeholder:text-neutral-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
     />
   </div>
 
   <!-- Phone -->
   <div>
-    <label for="phone" class="block text-sm font-medium text-neutral-700 mb-1">Phone Number</label>
+    <label for="phone" class="block text-sm font-medium text-neutral-700 mb-1">Phone / WhatsApp Number</label>
     <input
       type="tel"
       id="phone"
       name="phone"
-      placeholder="+1 (555) 000-0000"
+      placeholder="+92 300 1234567"
       class="w-full min-h-[44px] px-4 py-3 border border-neutral-300 rounded-xl text-neutral-900 placeholder:text-neutral-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
     />
   </div>
 
-  <!-- Service Interest -->
+  <!-- Service / Deployment Model Interest -->
   <div>
     <label for="service" class="block text-sm font-medium text-neutral-700 mb-1">What Can We Help With?</label>
     <select
@@ -62,32 +75,123 @@ import { services } from '../../data/services';
       name="service"
       class="w-full min-h-[44px] px-4 py-3 border border-neutral-300 rounded-xl text-neutral-900 bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
     >
-      <option value="">General enquiry</option>
-      <option value="BizAgent">BizAgent (product)</option>
-      {services.map((s) => (
-        <option value={s.title}>{s.shortTitle}</option>
-      ))}
+      <option value="General enquiry">General enquiry</option>
+      <optgroup label="Deployment Models &amp; Solutions">
+        <option value="Private / On-Premise AI Agent Setup">Private / On-Premise AI Agent Setup (Runs in your office)</option>
+        <option value="Managed Isolated-Tenant AI Agents">Managed Isolated-Tenant AI Agents (We run it for you)</option>
+        <option value="Warehouse & Distribution AI Agents">Warehouse &amp; Distribution AI Agents</option>
+        <option value="BizAgent (WhatsApp + Email SaaS)">BizAgent (Ready-made WhatsApp + Email assistant)</option>
+      </optgroup>
+      <optgroup label="Engineering Services">
+        {services.map((s) => (
+          <option value={s.title}>{s.shortTitle}</option>
+        ))}
+      </optgroup>
     </select>
   </div>
 
   <!-- Message -->
   <div>
-    <label for="message" class="block text-sm font-medium text-neutral-700 mb-1">Tell Us About Your Project</label>
+    <label for="message" class="block text-sm font-medium text-neutral-700 mb-1">Tell Us About Your Workflows</label>
     <textarea
       id="message"
       name="message"
       required
       rows="5"
-      placeholder="Describe your project, timeline, and goals..."
+      placeholder="Describe your tools (ERP, Excel, WhatsApp, email), whether you prefer on-premise or managed hosting, and what jobs you want agents to handle..."
       class="w-full px-4 py-3 border border-neutral-300 rounded-xl text-neutral-900 placeholder:text-neutral-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors resize-y"
     ></textarea>
   </div>
 
   <p class="text-sm text-neutral-500">
-    We use your details only to reply to your enquiry. See our <a href="/privacy" class="text-primary-700 underline underline-offset-2">privacy policy</a>.
+    We use your details only to reply to your enquiry. See our <a href="/privacy/" class="text-primary-700 underline underline-offset-2">privacy policy</a>.
   </p>
 
-  <Button variant="primary" size="lg" class="w-full sm:w-auto">
-    Send message
-  </Button>
+  <div class="flex flex-col sm:flex-row gap-3">
+    {hasFormspree ? (
+      <Button variant="primary" size="lg" class="w-full sm:w-auto">
+        Send message
+      </Button>
+    ) : (
+      <>
+        <button
+          type="submit"
+          data-channel="whatsapp"
+          class="inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all bg-primary-600 text-white hover:bg-primary-700 shadow-sm shadow-primary-600/25 min-h-[52px] px-7 py-3.5 text-base cursor-pointer"
+        >
+          <MessageCircle class="h-5 w-5" /> Send via WhatsApp
+        </button>
+        <button
+          type="submit"
+          data-channel="email"
+          class="inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all border border-neutral-300 text-neutral-800 hover:bg-neutral-50 min-h-[52px] px-7 py-3.5 text-base cursor-pointer"
+        >
+          <Mail class="h-5 w-5" /> Send via Email
+        </button>
+      </>
+    )}
+  </div>
+
+  <p id="contact-form-status" class="hidden rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-sm text-primary-900" role="status"></p>
 </form>
+
+<script>
+  const form = document.getElementById('contact-enquiry-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('contact-form-status');
+
+  if (form && form.dataset.hasFormspree !== 'true') {
+    let selectedChannel = 'whatsapp';
+
+    form.querySelectorAll<HTMLButtonElement>('button[data-channel]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedChannel = btn.dataset.channel || 'whatsapp';
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const companyName = String(data.get('company') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const service = String(data.get('service') || 'General enquiry').trim();
+      const message = String(data.get('message') || '').trim();
+
+      const lines = [
+        `New enquiry from invigosol.com`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        companyName ? `Company: ${companyName}` : '',
+        phone ? `Phone: ${phone}` : '',
+        `Interest: ${service}`,
+        '',
+        message,
+      ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''));
+
+      const body = lines.join('\n');
+
+      if (selectedChannel === 'whatsapp') {
+        const waNumber = form.dataset.whatsappNumber || '923217064275';
+        const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(body)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (statusEl) {
+          statusEl.textContent =
+            'WhatsApp opened with your enquiry pre-filled. You can also email hello@invigosol.com directly if preferred.';
+          statusEl.classList.remove('hidden');
+        }
+      } else {
+        const targetEmail = form.dataset.email || 'hello@invigosol.com';
+        const subject = `[InvigoSol Enquiry] ${service}${companyName ? ` — ${companyName}` : ''}`;
+        window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (statusEl) {
+          statusEl.textContent =
+            'Your email app opened with your message pre-filled. We reply within one business day.';
+          statusEl.classList.remove('hidden');
+        }
+      }
+    });
+  }
+</script>

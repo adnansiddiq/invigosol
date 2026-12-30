@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/shared/Container.astro';
+import PageHero from '../../components/shared/PageHero.astro';
+import Button from '../../components/shared/Button.astro';
+import FaqSection from '../../components/shared/FaqSection.astro';
+import CTASection from '../../components/home/CTASection.astro';
+import { company } from '../../data/company';
+import { ArrowRight } from '@lucide/astro';
+
+const rows = [
+  {
+    factor: 'Where data & memory live',
+    onPrem: 'Inside your own office/warehouse server or private VPC',
+    managed: 'Dedicated single-tenant isolated database & containers operated by InvigoSol',
+    saas: 'Multi-tenant cloud SaaS platform (e.g. BizAgent)',
+  },
+  {
+    factor: 'Where AI models run',
+    onPrem: 'Local open-weight models (vLLM, Ollama, MLX) on your hardware; external APIs optional',
+    managed: 'Your own API keys (BYOK: OpenAI, Anthropic, Gemini) or managed inference',
+    saas: 'Built-in cloud AI managed by the SaaS vendor',
+  },
+  {
+    factor: 'Server & IT maintenance',
+    onPrem: 'Your IT team (with optional InvigoSol AMC support)',
+    managed: '100% handled by InvigoSol (updates, backups, security, monitoring)',
+    saas: '100% handled by SaaS provider',
+  },
+  {
+    factor: 'Custom jobs & ERP integration',
+    onPrem: 'Full custom agents & direct LAN access to local ERP, SQL, WMS, Excel',
+    managed: 'Full custom agents & secure API/MCP connectors to ERP, CRM, sheets, email, WhatsApp',
+    saas: 'Focused out-of-the-box workflows (WhatsApp + Email support, CRM, owner briefings)',
+  },
+  {
+    factor: 'Cost structure',
+    onPrem: 'Upfront hardware (bought directly by you) + one-time setup + optional AMC; zero USD token fees for local models',
+    managed: 'Scoped setup fee + predictable monthly managed operations retainer (+ your own BYOK API usage if chosen)',
+    saas: 'Lowest upfront cost; pay only for AI usage when active',
+  },
+  {
+    factor: 'Time to go live',
+    onPrem: '4–8 weeks (includes hardware sizing & local deployment)',
+    managed: '3–6 weeks (no local hardware procurement needed)',
+    saas: 'Same day (sign up & connect WhatsApp/email)',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Which model is most popular for businesses in Pakistan?',
+    answer:
+      'Many SMEs start with BizAgent for instant WhatsApp and email automation, or choose Managed Isolated-Tenant AI Agents when they want custom ERP and document workflows without buying servers. Larger warehouses, factories, hospitals, and finance-sensitive firms often choose Private On-Premise AI to keep processing inside their premises.',
+  },
+  {
+    question: 'Can we start with Managed Isolated-Tenant and later move On-Premise?',
+    answer:
+      'Yes. Because InvigoSol builds both models with containerised components, standard databases, and MCP tool connectors, your workflows and knowledge base can move to on-premise hardware later without starting over.',
+  },
+  {
+    question: 'What is BYOK (Bring Your Own Key) and is it safe?',
+    answer:
+      'BYOK lets your dedicated agent workspace call frontier models using your organization’s own official API key — never a personal consumer login. Your API calls fall under your own provider agreement, and we layer spending caps, audit logs, and approval gates on top.',
+  },
+];
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'On-Premise AI vs. Managed Private AI vs. Cloud SaaS: Which Model Fits Your Business?',
+  description:
+    'A practical comparison for business owners and IT leads evaluating on-premise local LLMs, managed isolated-tenant BYOK AI agents, and cloud AI SaaS.',
+  datePublished: '2026-12-30',
+  dateModified: '2026-12-30',
+  author: { '@id': `${company.siteUrl}/#organization` },
+  publisher: { '@id': `${company.siteUrl}/#organization` },
+  mainEntityOfPage: `${company.siteUrl}/guides/on-premise-vs-managed-vs-cloud-ai/`,
+};
+---
+
+<BaseLayout
+  title="On-Premise AI vs Managed Private AI vs Cloud SaaS Guide | InvigoSol"
+  description="Compare on-premise local LLM setups, managed isolated-tenant BYOK AI agents, and ready-to-use cloud AI SaaS across privacy, hardware, ERP integration, and cost."
+  canonicalPath="/guides/on-premise-vs-managed-vs-cloud-ai/"
+  ogType="article"
+  jsonLd={[articleJsonLd]}
+>
+  <PageHero
+    eyebrow="Decision Guide · Updated December 2026"
+    title="On-Premise AI vs. Managed Private AI vs. Cloud SaaS"
+    subtitle="How business owners, warehouse operators, and IT leads choose the right way to deploy AI agents — balancing data privacy, hardware cost, server maintenance, and speed to value."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Solutions', href: '/solutions/' },
+      { label: 'Deployment Comparison Guide' },
+    ]}
+  />
+
+  <article class="py-20 sm:py-24">
+    <Container>
+      <div class="mx-auto max-w-4xl">
+        <h2 class="text-2xl sm:text-3xl font-bold text-neutral-950">The short answer</h2>
+        <p class="mt-4 text-lg text-neutral-700 leading-relaxed">
+          There is no single "best" AI setup for every business. The right choice comes down to three practical questions:
+          <strong>Can your sensitive data leave your building?</strong> <strong>Do you have IT staff to maintain a server?</strong>
+          and <strong>Do you need custom jobs tied to your ERP/warehouse, or a ready-made WhatsApp &amp; email assistant?</strong>
+        </p>
+
+        <!-- Side-by-side comparison table -->
+        <div class="mt-10 overflow-x-auto rounded-2xl border border-neutral-200">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-ink-950 text-white">
+              <tr>
+                <th class="p-4 font-semibold">Factor</th>
+                <th class="p-4 font-semibold">Model 1: Private On-Premise</th>
+                <th class="p-4 font-semibold">Model 2: Managed Isolated-Tenant</th>
+                <th class="p-4 font-semibold">Model 3: Cloud SaaS (BizAgent)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-200 bg-white">
+              {rows.map((r) => (
+                <tr>
+                  <td class="p-4 font-semibold text-neutral-950 align-top">{r.factor}</td>
+                  <td class="p-4 text-neutral-700 align-top">{r.onPrem}</td>
+                  <td class="p-4 text-neutral-700 align-top bg-primary-50/40">{r.managed}</td>
+                  <td class="p-4 text-neutral-700 align-top">{r.saas}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Detailed breakdown -->
+        <div class="mt-14 space-y-12">
+          <section>
+            <h2 class="text-2xl font-bold text-neutral-950">1. Choose Private On-Premise ("Runs in your office") when:</h2>
+            <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700 leading-relaxed">
+              <li>Your company policy or leadership refuses to upload ledgers, supplier rates, stock sheets, or patient/client files to external cloud AI.</li>
+              <li>You run local ERP, accounting, or warehouse databases inside your office LAN and want fast direct queries.</li>
+              <li>You want to eliminate recurring foreign-currency token bills by running open-weight models locally on hardware you own.</li>
+            </ul>
+            <p class="mt-4 text-sm">
+              <a href="/solutions/private-ai-on-premise/" class="font-semibold text-primary-700 underline">
+                See our Private &amp; On-Premise AI Setup blueprint →
+              </a>
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-bold text-neutral-950">2. Choose Managed Isolated-Tenant ("We run it for you") when:</h2>
+            <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700 leading-relaxed">
+              <li>You need custom business agents and a dedicated private database isolated from every other company, <strong>without</strong> buying GPU servers or hiring DevOps staff.</li>
+              <li>You want frontier reasoning models (via your own official OpenAI, Anthropic, or Gemini API keys — BYOK) combined with strict spending caps, audit logs, and approval gates.</li>
+              <li>You want to launch in weeks and keep full portability to migrate on-premise later if your requirements change.</li>
+            </ul>
+            <p class="mt-4 text-sm">
+              <a href="/solutions/managed-ai-agents/" class="font-semibold text-primary-700 underline">
+                See our Managed Isolated-Tenant AI Agents blueprint →
+              </a>
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-bold text-neutral-950">3. Choose Ready-Made SaaS (BizAgent) when:</h2>
+            <ul class="mt-4 list-disc pl-6 space-y-2 text-neutral-700 leading-relaxed">
+              <li>Your most urgent bottleneck is customer inquiries, unanswered leads, and team oversight across WhatsApp Business and company email.</li>
+              <li>You want to go live today on official Meta WhatsApp Cloud API (with Coexistence so you keep your mobile app) in English, Urdu, and Roman Urdu — with zero custom engineering wait time.</li>
+            </ul>
+            <p class="mt-4 text-sm">
+              <a href="/products/bizagent/" class="font-semibold text-primary-700 underline">
+                Explore BizAgent by InvigoSol →
+              </a>
+            </p>
+          </section>
+        </div>
+
+        <div class="mt-14 rounded-3xl border border-neutral-200 bg-neutral-50 p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <h3 class="text-xl font-bold text-neutral-950">Want an honest recommendation for your business?</h3>
+            <p class="mt-1 text-sm text-neutral-600">
+              Share your workflows and privacy constraints in a free 30-minute call — we will recommend the simplest model that fits.
+            </p>
+          </div>
+          <Button href="/contact/" class="shrink-0">
+            Book a consultation <ArrowRight class="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </article>
+
+  <FaqSection faqs={faqs} title="Choosing an AI deployment model: FAQs" class="bg-neutral-50" />
+
+  <CTASection />
+</BaseLayout>

@@ -4,19 +4,19 @@
 
 Invigosol is an AI-native technology partner that helps businesses architect, build, and scale intelligent systems — from strategy to production.
 
-This repository contains the source code for [invigosol.com](https://www.invigosol.com), the company's public-facing marketing website.
+This repository contains the source code for [invigosol.com](https://invigosol.com/), the company's public-facing marketing website.
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | [Astro 6](https://astro.build) — static-first, zero JS by default |
+| Framework | [Astro 6](https://astro.build) — static-first, zero JS by default (`trailingSlash: 'always'`) |
 | Language | TypeScript |
 | Styling | [Tailwind CSS 4](https://tailwindcss.com) |
 | Icons | [Lucide](https://lucide.dev) — tree-shakeable SVGs |
-| Contact Form | [Formspree](https://formspree.io) — no backend required |
-| Sitemap | @astrojs/sitemap — auto-generated XML |
-| Hosting | Vercel / Netlify |
+| Contact Form | WhatsApp / Email enquiry routing (optional [Formspree](https://formspree.io) when `company.formspreeId` is set) |
+| Sitemap & GEO | `@astrojs/sitemap` (per-page `lastmod`) + `public/llms.txt` |
+| Hosting | AWS ALB (TLS termination) → Nginx (`13.205.143.141`, `/home/ubuntu/invigosol/dist`, `/etc/nginx/sites-available/invigosol.com`) |
 
 ## Services
 
@@ -136,12 +136,7 @@ Detailed specifications are in the [`docs/`](docs/) directory:
 
 ## Deployment
 
-The site builds to static HTML/CSS and can be deployed to any static hosting provider. Recommended:
-
-1. Push to GitHub
-2. Connect to [Vercel](https://vercel.com) or [Netlify](https://netlify.com) (auto-detects Astro)
-3. Configure custom domain (`invigosol.com`)
-4. Set up Formspree form ID for the contact form
+The site builds locally to static HTML/CSS in `dist/` and is served by Nginx behind AWS ALB (`/etc/nginx/sites-available/invigosol.com`, root `/home/ubuntu/invigosol/dist`). Always build locally (never run `npm run build` on the shared production EC2 host) and sync `dist/` to `/home/ubuntu/invigosol/dist`.
 
 ## License
 

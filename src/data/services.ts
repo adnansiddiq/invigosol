@@ -39,7 +39,7 @@ export const services: Service[] = [
     description:
       'Custom AI agents and multi-agent workflows that act on your tools and data: support, sales ops, back office and internal copilots.',
     longDescription:
-      'Most companies have tried a chatbot. Far fewer have an agent that reliably finishes a task: reads the ticket, checks the order system, drafts the refund, and asks a person to approve it. We design and build agentic systems on current frontier models, connect them to your tools through APIs and the Model Context Protocol (MCP), and ship them with the evaluations, permissions, audit logs and cost controls that production needs.',
+      'Most companies have tried a chatbot. Far fewer have an agent that reliably finishes a task: checks live warehouse stock, parses a supplier invoice, drafts a purchase order or refund, and asks a person to approve it. We design and build agentic systems deployed either on-premise in your office or in a dedicated managed isolated tenant, connect them to your tools through APIs and the Model Context Protocol (MCP), and ship them with the evaluations, permissions, audit logs and cost controls that production needs.',
     icon: 'Bot',
     challenges: [
       'Agent demos that work once but fail on real, messy inputs',
@@ -151,9 +151,9 @@ export const services: Service[] = [
           'Fine-tuned, distilled or open-weight models for narrow tasks where speed, cost or privacy matter more than generality.',
       },
       {
-        title: 'Private and on-prem deployment',
+        title: 'Flexible private deployment',
         description:
-          'Deploy on your cloud account or on-prem with no training on your data, for regulated industries and strict data-residency needs.',
+          'Deploy in your cloud account, inside a dedicated managed isolated tenant, or on-premise in your office via our Private / On-Premise AI architecture.',
       },
       {
         title: 'LLM evaluation and monitoring',

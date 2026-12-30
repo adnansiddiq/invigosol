@@ -1,12 +1,32 @@
 ---
 import { company } from '../../data/company';
-import { Mail, Phone, MapPin, ExternalLink, Clock } from '@lucide/astro';
+import { Mail, Phone, MapPin, ExternalLink, Clock, MessageCircle } from '@lucide/astro';
+
+const social = [
+  { label: 'LinkedIn', href: company.social.linkedin },
+  { label: 'GitHub', href: company.social.github },
+  { label: 'X (Twitter)', href: company.social.twitter },
+].filter((s) => Boolean(s.href && s.href.trim().length > 0));
+
+const whatsappHref = `${company.whatsappUrl}?text=${encodeURIComponent(
+  'Hi InvigoSol, I would like to book a consultation about a private or managed AI agent setup.',
+)}`;
 ---
 
 <div class="rounded-3xl bg-ink-950 text-white p-7 lg:p-9">
   <h2 class="text-xl font-bold mb-6">Get in touch</h2>
 
   <div class="space-y-4">
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center justify-center gap-2.5 rounded-full bg-primary-600 px-5 py-3 text-sm font-semibold text-white hover:bg-primary-700 transition-colors"
+    >
+      <MessageCircle class="h-4 w-4 shrink-0" />
+      <span>Chat on WhatsApp ({company.phone})</span>
+    </a>
+
     <a href={`mailto:${company.email}`} class="flex items-start gap-3 text-neutral-200 hover:text-primary-400 transition-colors py-1">
       <Mail class="h-5 w-5 text-primary-400 mt-0.5 shrink-0" />
       <span>{company.email}</span>
@@ -25,22 +45,20 @@ import { Mail, Phone, MapPin, ExternalLink, Clock } from '@lucide/astro';
     )}
     <div class="flex items-start gap-3 text-neutral-200 py-1">
       <Clock class="h-5 w-5 text-primary-400 mt-0.5 shrink-0" />
-      <span>We reply within one business day.</span>
+      <span>Lahore headquarters · Serving Pakistan, GCC &amp; remote clients worldwide. We reply within one business day.</span>
     </div>
   </div>
 
-  <div class="mt-8 pt-6 border-t border-white/10">
-    <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">Follow us</h3>
-    <div class="flex flex-wrap gap-x-5 gap-y-2">
-      <a href={company.social.linkedin} class="flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors py-1" target="_blank" rel="noopener noreferrer">
-        <ExternalLink class="h-4 w-4" /> LinkedIn
-      </a>
-      <a href={company.social.github} class="flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors py-1" target="_blank" rel="noopener noreferrer">
-        <ExternalLink class="h-4 w-4" /> GitHub
-      </a>
-      <a href={company.social.twitter} class="flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors py-1" target="_blank" rel="noopener noreferrer">
-        <ExternalLink class="h-4 w-4" /> X (Twitter)
-      </a>
+  {social.length > 0 && (
+    <div class="mt-8 pt-6 border-t border-white/10">
+      <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">Follow us</h3>
+      <div class="flex flex-wrap gap-x-5 gap-y-2">
+        {social.map((s) => (
+          <a href={s.href} class="flex items-center gap-2 text-sm text-neutral-300 hover:text-white transition-colors py-1" target="_blank" rel="noopener noreferrer">
+            <ExternalLink class="h-4 w-4" /> {s.label}
+          </a>
+        ))}
+      </div>
     </div>
-  </div>
+  )}
 </div>

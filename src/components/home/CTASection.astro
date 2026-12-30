@@ -1,7 +1,8 @@
 ---
 import Container from '../shared/Container.astro';
 import Button from '../shared/Button.astro';
-import { ArrowRight } from '@lucide/astro';
+import { company } from '../../data/company';
+import { ArrowRight, MessageCircle } from '@lucide/astro';
 
 interface Props {
   title?: string;
@@ -9,9 +10,13 @@ interface Props {
 }
 
 const {
-  title = 'Have an AI idea or a process that eats your team’s time?',
-  subtitle = 'Tell us about it. In a free 30-minute call we will tell you honestly what AI can do, what it costs and how fast you can see results.',
+  title = 'Ready to deploy private AI agents in your business?',
+  subtitle = 'Tell us what workflows slow your team down. In a free 30-minute call we will help you choose between on-premise, managed isolated-tenant, or BizAgent — with clear next steps.',
 } = Astro.props;
+
+const whatsappHref = `${company.whatsappUrl}?text=${encodeURIComponent(
+  'Hi InvigoSol, I would like to discuss setting up AI agents for my business.',
+)}`;
 ---
 
 <section class="py-20 sm:py-24">
@@ -24,10 +29,12 @@ const {
         <h2 class="text-3xl sm:text-4xl font-extrabold">{title}</h2>
         <p class="mt-4 text-lg text-white/90">{subtitle}</p>
         <div class="mt-8 flex flex-col sm:flex-row gap-3">
-          <Button href="/contact" variant="secondary" size="lg">
+          <Button href="/contact/" variant="secondary" size="lg">
             Book a consultation <ArrowRight class="h-5 w-5" />
           </Button>
-          <Button href="mailto:hello@invigosol.com" variant="outline-white" size="lg">hello@invigosol.com</Button>
+          <Button href={whatsappHref} variant="outline-white" size="lg" external>
+            <MessageCircle class="h-5 w-5" /> Chat on WhatsApp
+          </Button>
         </div>
       </div>
     </div>

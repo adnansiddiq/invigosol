@@ -11,7 +11,7 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 <BaseLayout
   title="Products | BizAgent and More by InvigoSol"
   description="Software products built and operated by InvigoSol, including BizAgent: WhatsApp and email monitoring that shows owners how their team handles every customer."
-  canonicalPath="/products"
+  canonicalPath="/products/"
 >
   <PageHero
     eyebrow="Products"
@@ -31,7 +31,7 @@ import { ArrowRight, ArrowUpRight } from '@lucide/astro';
               <p class="mt-4 text-neutral-600 leading-relaxed">{p.description}</p>
               <p class="mt-4 text-sm text-neutral-500"><strong class="text-neutral-700">For:</strong> {p.audience}</p>
               <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                <Button href={`/products/${p.slug}`}>Learn more <ArrowRight class="h-4 w-4" /></Button>
+                <Button href={`/products/${p.slug}/`}>Learn more <ArrowRight class="h-4 w-4" /></Button>
                 <Button href={p.url} variant="outline" external>Visit {new URL(p.url).hostname} <ArrowUpRight class="h-4 w-4" /></Button>
               </div>
             </div>
