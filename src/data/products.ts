@@ -96,9 +96,9 @@ export const products: Product[] = [
     pricingNote: 'Core WhatsApp + Email software stays free with 0% Meta API markup. Manage optional AI upgrades in PKR inside app.bizagent.pk.',
     faqs: [
       {
-        question: 'Will BizAgent reply to my customers by itself?',
+        question: 'Will BizAgent reply to my customers automatically?',
         answer:
-          'No. Your team keeps replying as usual. BizAgent only sends a message after you approve the draft, unless you set a rule to Automatic yourself.',
+          'You stay in control. Your optional 24/7 AI Support Agent handles customer queries strictly from your uploaded website, PDFs, and price lists only when enabled — with a 1-tap Emergency Kill-Switch and Skip AI controls for chosen numbers. Your owner-only AI Chief of Staff always drafts replies for your explicit approval before sending.',
       },
       {
         question: 'Is BizAgent spying on my staff?',
@@ -117,9 +117,9 @@ export const products: Product[] = [
       dataDeletion: 'https://bizagent.pk/data-deletion/',
     },
     meta: {
-      title: 'BizAgent: Official WhatsApp Business API & AI Assistant | InvigoSol',
+      title: 'BizAgent: WhatsApp Business API & AI Assistant | InvigoSol',
       description:
-        'BizAgent by InvigoSol pairs free core official Meta WhatsApp Business Cloud API & Email team inbox software (0% markup, Coexistence) with English, Urdu & Roman Urdu AI agents.',
+        'Official Meta WhatsApp Business Cloud API & Email team inbox with Coexistence, 0% markup, and English, Urdu & Roman Urdu AI agents — built by InvigoSol.',
     },
   },
 ];

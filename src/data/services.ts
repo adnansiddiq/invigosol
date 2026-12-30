@@ -1,5 +1,6 @@
 export interface Service {
   slug: string;
+  group: 'ai' | 'platform';
   title: string;
   /** Short label for menus and cards. */
   shortTitle: string;
@@ -33,6 +34,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: 'agent-development',
+    group: 'ai',
     title: 'AI Agent Development',
     shortTitle: 'AI Agent Development',
     tagline: 'Agents that do real work inside your systems, with guardrails, evaluations and a human in the loop.',
@@ -115,6 +117,7 @@ export const services: Service[] = [
   },
   {
     slug: 'ai-driven-development',
+    group: 'ai',
     title: 'Generative AI & LLM Development',
     shortTitle: 'Generative AI & LLM Apps',
     tagline: 'LLM features your users trust: grounded in your data, measured, and cheap enough to run at scale.',
@@ -193,6 +196,7 @@ export const services: Service[] = [
   },
   {
     slug: 'ai-automation',
+    group: 'ai',
     title: 'AI Business Process Automation',
     shortTitle: 'AI Process Automation',
     tagline: 'Take the copy-paste out of operations. Keep people for the decisions.',
@@ -257,6 +261,7 @@ export const services: Service[] = [
   },
   {
     slug: 'whatsapp-business-integration',
+    group: 'ai',
     title: 'WhatsApp Business API & Meta Integration',
     shortTitle: 'WhatsApp Business API',
     tagline: 'Official WhatsApp Cloud API integrations for sales, support and notifications.',
@@ -334,6 +339,7 @@ export const services: Service[] = [
   },
   {
     slug: 'product-management',
+    group: 'platform',
     title: 'SaaS & Product Engineering',
     shortTitle: 'SaaS & Product Engineering',
     tagline: 'From MVP to a product that scales, with one team that owns the outcome.',
@@ -396,6 +402,7 @@ export const services: Service[] = [
   },
   {
     slug: 'devops-management',
+    group: 'platform',
     title: 'DevOps, Cloud & MLOps',
     shortTitle: 'DevOps, Cloud & MLOps',
     tagline: 'Ship daily, sleep at night, and know exactly what the cloud bill pays for.',
@@ -463,6 +470,7 @@ export const services: Service[] = [
   },
   {
     slug: 'architecture-design',
+    group: 'platform',
     title: 'Software Architecture & AI Readiness',
     shortTitle: 'Architecture & AI Readiness',
     tagline: 'Make the big technical decisions once, and make them well.',
@@ -525,6 +533,7 @@ export const services: Service[] = [
   },
   {
     slug: 'it-services',
+    group: 'platform',
     title: 'Managed IT, Cloud & Cybersecurity',
     shortTitle: 'Managed IT & Security',
     tagline: 'Reliable, secure IT for growing businesses, with one team to call.',

@@ -1,66 +1,117 @@
 import { services } from './services';
-import { products } from './products';
+import { deploymentModels } from './deploymentModels';
+
+export interface NavChild {
+  label: string;
+  href: string;
+  description?: string;
+  badge?: string;
+}
+
+export interface NavGroup {
+  heading: string;
+  links: NavChild[];
+}
 
 export interface NavLink {
   label: string;
   href: string;
-  description?: string;
-  external?: boolean;
-  children?: NavLink[];
+  badge?: string;
+  matchPrefixes?: string[];
+  groups?: NavGroup[];
+  viewAllLabel?: string;
+  secondaryFooterLink?: { label: string; href: string };
 }
 
-export const solutionLinks: NavLink[] = [
-  {
-    label: 'Private / On-Premise AI',
-    href: '/solutions/private-ai-on-premise/',
-    description: 'Runs in your office or warehouse. AI processing stays on your premises.',
-  },
-  {
-    label: 'Managed AI Agents',
-    href: '/solutions/managed-ai-agents/',
-    description: 'Dedicated single-tenant agent setup hosted and operated by InvigoSol.',
-  },
+const aiAgentLinks: NavChild[] = [
+  ...deploymentModels.map((m) => ({
+    label: m.navLabel,
+    href: m.ctaHref,
+    description: m.shortSummary,
+    badge: m.plainTitle,
+  })),
   {
     label: 'Warehouse & Distribution AI',
     href: '/solutions/warehouse-distribution-ai/',
-    description: 'Inventory queries, invoice & GRN OCR, ERP workflows, and daily owner briefings.',
-  },
-  {
-    label: 'On-Premise vs Managed vs Cloud',
-    href: '/guides/on-premise-vs-managed-vs-cloud-ai/',
-    description: 'Decision guide comparing privacy, hardware, BYOK, and total cost.',
+    description: 'Inventory lookups, invoice & GRN OCR, ERP workflows, and daily owner briefings.',
+    badge: 'Industry blueprint',
   },
 ];
 
-const serviceLinks: NavLink[] = services.map((s) => ({
-  label: s.shortTitle,
-  href: `/services/${s.slug}/`,
-  description: s.description,
-}));
+const aiServiceLinks: NavChild[] = services
+  .filter((s) => s.group === 'ai')
+  .map((s) => ({
+    label: s.shortTitle,
+    href: `/services/${s.slug}/`,
+    description: s.description,
+  }));
 
-const productLinks: NavLink[] = products.map((p) => ({
-  label: p.name,
-  href: `/products/${p.slug}/`,
-  description: p.tagline,
-}));
+const platformServiceLinks: NavChild[] = services
+  .filter((s) => s.group === 'platform')
+  .map((s) => ({
+    label: s.shortTitle,
+    href: `/services/${s.slug}/`,
+    description: s.description,
+  }));
+
+const allServiceLinks: NavChild[] = [...aiServiceLinks, ...platformServiceLinks];
 
 export const mainNav: NavLink[] = [
-  { label: 'Solutions', href: '/solutions/', children: solutionLinks },
-  { label: 'Services', href: '/services/', children: serviceLinks },
-  { label: 'Products', href: '/products/', children: productLinks },
-  { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
+  {
+    label: 'AI Agents',
+    href: '/solutions/',
+    matchPrefixes: ['/solutions/', '/guides/'],
+    groups: [
+      {
+        heading: "Choose how it's deployed",
+        links: aiAgentLinks,
+      },
+    ],
+    viewAllLabel: 'All AI agent models',
+    secondaryFooterLink: {
+      label: 'Compare all 3 models (Guide)',
+      href: '/guides/on-premise-vs-managed-vs-cloud-ai/',
+    },
+  },
+  {
+    label: 'Services',
+    href: '/services/',
+    matchPrefixes: ['/services/'],
+    groups: [
+      {
+        heading: 'What we engineer — Core AI',
+        links: aiServiceLinks,
+      },
+      {
+        heading: 'Supporting platform foundation',
+        links: platformServiceLinks,
+      },
+    ],
+    viewAllLabel: 'View all 8 services',
+  },
+  {
+    label: 'BizAgent',
+    href: '/products/bizagent/',
+    badge: 'SaaS',
+    matchPrefixes: ['/products/'],
+  },
+  { label: 'About', href: '/about/', matchPrefixes: ['/about/'] },
+  { label: 'Contact', href: '/contact/', matchPrefixes: ['/contact/'] },
 ];
 
 export const footerLinks = {
-  solutions: [
-    ...solutionLinks,
-    { label: 'All deployment models', href: '/solutions/' },
+  aiAgents: [
+    ...aiAgentLinks,
+    {
+      label: 'On-Premise vs Managed vs Cloud',
+      href: '/guides/on-premise-vs-managed-vs-cloud-ai/',
+    },
   ],
-  services: serviceLinks,
-  products: [...productLinks, { label: 'All products', href: '/products/' }],
+  services: allServiceLinks,
   company: [
-    { label: 'About', href: '/about/' },
+    { label: 'All AI agent models', href: '/solutions/' },
+    { label: 'All products', href: '/products/' },
+    { label: 'About InvigoSol', href: '/about/' },
     { label: 'Contact', href: '/contact/' },
   ],
   legal: [

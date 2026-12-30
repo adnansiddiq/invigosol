@@ -4,22 +4,48 @@ import SectionHeading from '../shared/SectionHeading.astro';
 import ServiceCard from '../services/ServiceCard.astro';
 import Button from '../shared/Button.astro';
 import { services } from '../../data/services';
+import { ArrowRight } from '@lucide/astro';
+
+const aiServices = services.filter((s) => s.group === 'ai');
+const platformServices = services.filter((s) => s.group === 'platform');
 ---
 
 <section class="py-20 sm:py-24 bg-neutral-50">
   <Container>
     <SectionHeading
-      eyebrow="Services"
-      title="Everything you need to put AI to work"
-      subtitle="From the first AI use case to the cloud it runs on, one accountable team."
+      eyebrow="Core AI Engineering"
+      title="Everything that powers your custom AI agents"
+      subtitle="Focused AI agent engineering backed by the cloud, architecture, and security foundation underneath it."
     />
+
     <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {services.map((service) => (
+      {aiServices.map((service) => (
         <ServiceCard service={service} />
       ))}
     </div>
-    <div class="mt-12 text-center">
-      <Button href="/services/" variant="outline">See all services</Button>
+
+    <!-- Supporting Platform Foundation (keeps all 8 services cleanly linked without diluting core AI focus) -->
+    <div class="mt-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-neutral-500">Supporting platform foundation</p>
+        <p class="mt-1 text-sm text-neutral-600">
+          Need the product engineering, MLOps, architecture, or cloud security behind your AI rollout?
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        {platformServices.map((service) => (
+          <a
+            href={`/services/${service.slug}/`}
+            class="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-xs font-semibold text-neutral-800 hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+          >
+            {service.shortTitle} <ArrowRight class="h-3.5 w-3.5" />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-10 text-center">
+      <Button href="/services/" variant="outline">View all 8 engineering services</Button>
     </div>
   </Container>
 </section>

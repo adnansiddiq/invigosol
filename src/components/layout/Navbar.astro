@@ -1,18 +1,23 @@
 ---
-import { mainNav } from '../../data/navigation';
+import { mainNav, type NavLink } from '../../data/navigation';
 import Container from '../shared/Container.astro';
 import Logo from '../shared/Logo.astro';
 import { Menu, X, ChevronDown, ArrowRight } from '@lucide/astro';
 
 const currentPath = Astro.url.pathname;
 
-function isActive(href: string): boolean {
-  if (href === '/') return currentPath === '/';
-  return currentPath.startsWith(href);
+function isExact(href: string): boolean {
+  return currentPath === href;
+}
+
+function isLinkActive(link: NavLink): boolean {
+  if (link.href === '/') return currentPath === '/';
+  const prefixes = link.matchPrefixes ?? [link.href];
+  return prefixes.some((p) => currentPath.startsWith(p));
 }
 ---
 
-<header class="fixed top-0 w-full z-50 bg-white/85 backdrop-blur-md border-b border-neutral-200/80">
+<header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-neutral-200/80">
   <Container>
     <nav class="flex items-center justify-between h-[72px]" aria-label="Main navigation">
       <a href="/" aria-label="InvigoSol home">
@@ -21,54 +26,132 @@ function isActive(href: string): boolean {
 
       <!-- Desktop Navigation -->
       <div class="hidden lg:flex items-center gap-1">
-        {mainNav.map((link) => (
-          <div class={link.children ? 'relative group' : ''}>
-            <a
-              href={link.href}
-              class:list={[
-                'flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors',
-                isActive(link.href) ? 'text-primary-700' : 'text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100',
-              ]}
-            >
-              {link.label}
-              {link.children && <ChevronDown class="h-4 w-4 transition-transform group-hover:rotate-180" />}
-            </a>
-            {link.children && (
-              <div class="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
+        {mainNav.map((link, idx) => {
+          const active = isLinkActive(link);
+          const hasDropdown = Boolean(link.groups && link.groups.length > 0);
+          const isMultiCol = (link.groups?.length ?? 0) > 1;
+          return (
+            <div class={hasDropdown ? 'relative group nav-dropdown-item' : ''}>
+              <a
+                href={link.href}
+                aria-current={isExact(link.href) ? 'page' : undefined}
+                class:list={[
+                  'flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors',
+                  active ? 'text-primary-700 bg-primary-50/70' : 'text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100',
+                ]}
+              >
+                {link.label}
+                {link.badge && (
+                  <span class="rounded-full bg-primary-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-700">
+                    {link.badge}
+                  </span>
+                )}
+                {hasDropdown && <ChevronDown class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />}
+              </a>
+
+              {hasDropdown && link.groups && (
                 <div
                   class:list={[
-                    'rounded-2xl border border-neutral-200 bg-white p-3 shadow-xl shadow-neutral-900/10',
-                    link.children.length > 3 ? 'grid w-[640px] grid-cols-2 gap-1' : 'w-[340px]',
+                    'nav-dropdown-panel absolute top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200',
+                    idx === 0 ? 'left-0' : 'left-1/2 -translate-x-1/2',
                   ]}
                 >
-                  {link.children.map((child) => (
-                    <a
-                      href={child.href}
-                      class:list={[
-                        'block rounded-xl px-4 py-3 transition-colors',
-                        isActive(child.href) ? 'bg-primary-50' : 'hover:bg-neutral-50',
-                      ]}
-                    >
-                      <span class="block text-sm font-semibold text-neutral-950">{child.label}</span>
-                      {child.description && (
-                        <span class="mt-0.5 block text-xs leading-snug text-neutral-500 line-clamp-2">{child.description}</span>
-                      )}
-                    </a>
-                  ))}
-                  <a
-                    href={link.href}
+                  <div
                     class:list={[
-                      'flex items-center gap-1 rounded-xl px-4 py-3 text-sm font-semibold text-primary-700 hover:bg-primary-50',
-                      link.children.length > 3 && 'col-span-2',
+                      'rounded-2xl border border-neutral-200 bg-white p-4 shadow-xl shadow-neutral-900/10',
+                      isMultiCol ? 'w-[640px] max-w-[calc(100vw-2rem)]' : 'w-[580px] max-w-[calc(100vw-2rem)]',
                     ]}
                   >
-                    View all {link.label.toLowerCase()} <ArrowRight class="h-4 w-4" />
-                  </a>
+                    {isMultiCol ? (
+                      <div class="grid grid-cols-2 gap-4">
+                        {link.groups.map((grp, gIdx) => (
+                          <div class:list={[gIdx > 0 && 'border-l border-neutral-100 pl-4']}>
+                            <p
+                              class:list={[
+                                'px-3 pb-2 text-[11px] font-bold uppercase tracking-wider',
+                                gIdx === 0 ? 'text-primary-700' : 'text-neutral-500',
+                              ]}
+                            >
+                              {grp.heading}
+                            </p>
+                            <div class="space-y-0.5">
+                              {grp.links.map((child) => (
+                                <a
+                                  href={child.href}
+                                  aria-current={isExact(child.href) ? 'page' : undefined}
+                                  class:list={[
+                                    'block rounded-xl px-3 py-2.5 transition-colors',
+                                    isExact(child.href) ? 'bg-primary-50' : 'hover:bg-neutral-50',
+                                  ]}
+                                >
+                                  <span class="block text-sm font-semibold text-neutral-950">{child.label}</span>
+                                  {child.description && (
+                                    <span class="mt-0.5 block text-xs leading-snug text-neutral-500 line-clamp-2">
+                                      {child.description}
+                                    </span>
+                                  )}
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div>
+                        <p class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-primary-700">
+                          {link.groups[0].heading}
+                        </p>
+                        <div class="grid grid-cols-2 gap-1.5">
+                          {link.groups[0].links.map((child) => (
+                            <a
+                              href={child.href}
+                              aria-current={isExact(child.href) ? 'page' : undefined}
+                              class:list={[
+                                'block rounded-xl border border-transparent px-3.5 py-3 transition-colors',
+                                isExact(child.href)
+                                  ? 'bg-primary-50 border-primary-200'
+                                  : 'hover:bg-neutral-50 hover:border-neutral-200',
+                              ]}
+                            >
+                              {child.badge && (
+                                <span class="block text-[11px] font-semibold text-primary-700">{child.badge}</span>
+                              )}
+                              <span class="mt-0.5 block text-sm font-semibold text-neutral-950">{child.label}</span>
+                              {child.description && (
+                                <span class="mt-0.5 block text-xs leading-snug text-neutral-500 line-clamp-2">
+                                  {child.description}
+                                </span>
+                              )}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div class="mt-3 pt-2.5 border-t border-neutral-100 flex items-center justify-between gap-3 px-2">
+                      {link.secondaryFooterLink ? (
+                        <a
+                          href={link.secondaryFooterLink.href}
+                          class="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-primary-700 hover:bg-primary-50 transition-colors"
+                        >
+                          {link.secondaryFooterLink.label} <ArrowRight class="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span />
+                      )}
+                      <a
+                        href={link.href}
+                        class="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-neutral-700 hover:text-primary-700 hover:bg-primary-50 transition-colors"
+                      >
+                        {link.viewAllLabel ?? `All ${link.label}`} <ArrowRight class="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
-        ))}
+              )}
+            </div>
+          );
+        })}
       </div>
 
       <a
@@ -95,11 +178,13 @@ function isActive(href: string): boolean {
 <!-- Mobile Menu Overlay -->
 <div id="mobile-menu-backdrop" class="hidden fixed inset-0 bg-black/50 z-40 lg:hidden" aria-hidden="true"></div>
 
-<!-- Mobile Menu Panel -->
+<!-- Mobile Menu Panel (inert & invisible while closed so off-screen links stay out of tab order) -->
 <div
   id="mobile-menu"
-  class="fixed top-0 right-0 h-full w-[300px] max-w-[85vw] overflow-y-auto bg-white shadow-xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden"
+  inert
+  class="invisible fixed top-0 right-0 h-full w-[310px] max-w-[85vw] overflow-y-auto bg-white shadow-xl z-50 transform translate-x-full transition-all duration-300 ease-in-out lg:hidden"
   role="dialog"
+  aria-modal="true"
   aria-label="Mobile navigation"
 >
   <div class="flex items-center justify-between p-4 border-b border-neutral-200">
@@ -113,39 +198,89 @@ function isActive(href: string): boolean {
     </button>
   </div>
   <nav class="p-4" aria-label="Mobile navigation">
-    <ul class="space-y-1">
-      {mainNav.map((link) => (
-        <li>
-          <a
-            href={link.href}
-            class:list={[
-              'block px-4 py-3 rounded-lg text-base font-semibold transition-colors',
-              isActive(link.href) ? 'text-primary-700 bg-primary-50' : 'text-neutral-900 hover:bg-neutral-50',
-            ]}
-          >
-            {link.label}
-          </a>
-          {link.children && (
-            <ul class="ml-4 mt-1 space-y-1 border-l border-neutral-200 pl-2">
-              {link.children.map((child) => (
-                <li>
-                  <a
-                    href={child.href}
-                    class:list={[
-                      'block px-3 py-2.5 rounded-lg text-sm transition-colors',
-                      isActive(child.href) ? 'text-primary-700 bg-primary-50' : 'text-neutral-600 hover:bg-neutral-50',
-                    ]}
-                  >
-                    {child.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
+    <ul class="space-y-2">
+      {mainNav.map((link, idx) => {
+        const active = isLinkActive(link);
+        const hasDropdown = Boolean(link.groups && link.groups.length > 0);
+        return (
+          <li>
+            {hasDropdown && link.groups ? (
+              <details open={idx === 0} class="group/acc rounded-xl border border-neutral-200">
+                <summary
+                  class:list={[
+                    'flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden',
+                    active ? 'text-primary-700' : 'text-neutral-900',
+                  ]}
+                >
+                  <span>{link.label}</span>
+                  <ChevronDown class="h-4 w-4 text-neutral-500 transition-transform group-open/acc:rotate-180" />
+                </summary>
+                <div class="border-t border-neutral-100 px-3 py-2 space-y-3">
+                  {link.groups.map((grp) => (
+                    <div>
+                      <p class="px-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                        {grp.heading}
+                      </p>
+                      <ul class="space-y-0.5">
+                        {grp.links.map((child) => (
+                          <li>
+                            <a
+                              href={child.href}
+                              aria-current={isExact(child.href) ? 'page' : undefined}
+                              class:list={[
+                                'block rounded-lg px-2.5 py-2 text-sm transition-colors',
+                                isExact(child.href)
+                                  ? 'bg-primary-50 font-semibold text-primary-700'
+                                  : 'text-neutral-700 hover:bg-neutral-50',
+                              ]}
+                            >
+                              {child.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <div class="border-t border-neutral-100 pt-2 space-y-1">
+                    {link.secondaryFooterLink && (
+                      <a
+                        href={link.secondaryFooterLink.href}
+                        class="flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-primary-700 hover:bg-primary-50"
+                      >
+                        {link.secondaryFooterLink.label} <ArrowRight class="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                    <a
+                      href={link.href}
+                      class="flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-50"
+                    >
+                      {link.viewAllLabel ?? `All ${link.label}`} <ArrowRight class="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </details>
+            ) : (
+              <a
+                href={link.href}
+                aria-current={isExact(link.href) ? 'page' : undefined}
+                class:list={[
+                  'flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-colors',
+                  active ? 'text-primary-700 bg-primary-50' : 'text-neutral-900 hover:bg-neutral-50',
+                ]}
+              >
+                <span>{link.label}</span>
+                {link.badge && (
+                  <span class="rounded-full bg-primary-100 px-2 py-0.5 text-[10px] font-bold uppercase text-primary-700">
+                    {link.badge}
+                  </span>
+                )}
+              </a>
+            )}
+          </li>
+        );
+      })}
     </ul>
-    <div class="mt-6 px-4">
+    <div class="mt-6">
       <a
         href="/contact/"
         class="flex items-center justify-center w-full min-h-[48px] px-5 py-3 rounded-full bg-primary-600 text-white text-sm font-semibold hover:bg-primary-700 transition-colors"
@@ -163,24 +298,38 @@ function isActive(href: string): boolean {
   const backdrop = document.getElementById('mobile-menu-backdrop');
 
   function openMenu() {
-    menu?.classList.remove('translate-x-full');
+    menu?.removeAttribute('inert');
+    menu?.classList.remove('invisible', 'translate-x-full');
     backdrop?.classList.remove('hidden');
     toggle?.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    close?.focus();
   }
 
-  function closeMenu() {
-    menu?.classList.add('translate-x-full');
+  function closeMenu(returnFocus = true) {
+    if (!menu || menu.hasAttribute('inert')) return;
+    menu.setAttribute('inert', '');
+    menu.classList.add('translate-x-full', 'invisible');
     backdrop?.classList.add('hidden');
     toggle?.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    if (returnFocus) toggle?.focus();
   }
 
   toggle?.addEventListener('click', openMenu);
-  close?.addEventListener('click', closeMenu);
-  backdrop?.addEventListener('click', closeMenu);
+  close?.addEventListener('click', () => closeMenu(true));
+  backdrop?.addEventListener('click', () => closeMenu(true));
 
+  // Escape closes the mobile drawer AND dismisses keyboard-focused desktop dropdowns.
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
+    if (e.key !== 'Escape') return;
+    if (menu && !menu.hasAttribute('inert')) {
+      closeMenu(true);
+      return;
+    }
+    const active = document.activeElement as HTMLElement | null;
+    if (active && active.closest('.nav-dropdown-item')) {
+      active.blur();
+    }
   });
 </script>

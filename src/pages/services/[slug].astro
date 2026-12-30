@@ -25,6 +25,9 @@ interface Props {
 
 const { service } = Astro.props;
 
+const isPrivateCapableAi = ['agent-development', 'ai-driven-development', 'ai-automation'].includes(service.slug);
+const isWhatsAppService = service.slug === 'whatsapp-business-integration';
+
 const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -61,7 +64,7 @@ const serviceJsonLd = {
     ]}
   >
     <div class="mt-9 flex flex-col sm:flex-row gap-3">
-      <Button href="/contact/" size="lg">Talk to an expert <ArrowRight class="h-5 w-5" /></Button>
+      <Button href={`/contact/?interest=${service.slug}`} size="lg">Talk to an expert <ArrowRight class="h-5 w-5" /></Button>
     </div>
   </PageHero>
 
@@ -85,6 +88,39 @@ const serviceJsonLd = {
           </ul>
         </div>
       </div>
+
+      {isPrivateCapableAi && (
+        <div class="mt-14 rounded-3xl border border-primary-200 bg-primary-50/50 p-7 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-primary-700">Deployment flexibility</p>
+            <h2 class="mt-1 text-xl font-bold text-neutral-950">Deploy on-premise in your office or fully managed</h2>
+            <p class="mt-1.5 text-sm text-neutral-700 max-w-2xl">
+              Run this workflow on your own server with local open-weight models, or in a dedicated isolated tenant operated by InvigoSol.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <Button href="/solutions/private-ai-on-premise/" variant="outline" size="sm">Private On-Premise</Button>
+            <Button href="/solutions/managed-ai-agents/" variant="outline" size="sm">Managed Isolated-Tenant</Button>
+            <Button href="/solutions/warehouse-distribution-ai/" variant="outline" size="sm">Warehouse Blueprint</Button>
+          </div>
+        </div>
+      )}
+
+      {isWhatsAppService && (
+        <div class="mt-14 rounded-3xl border border-primary-200 bg-primary-50/50 p-7 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-primary-700">Ready-made or custom managed</p>
+            <h2 class="mt-1 text-xl font-bold text-neutral-950">Start fast with BizAgent or pair WhatsApp with Managed AI Agents</h2>
+            <p class="mt-1.5 text-sm text-neutral-700 max-w-2xl">
+              Need an official Meta Cloud API inbox + AI assistant today? Start on BizAgent. Need custom ERP-connected agents over WhatsApp? See our Managed AI Agents model.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <Button href="/products/bizagent/" variant="outline" size="sm">Discover BizAgent</Button>
+            <Button href="/solutions/managed-ai-agents/" variant="outline" size="sm">Managed AI Agents</Button>
+          </div>
+        </div>
+      )}
     </Container>
   </section>
 
@@ -123,5 +159,8 @@ const serviceJsonLd = {
     </Container>
   </section>
 
-  <CTASection title={`Ready to talk about ${service.shortTitle.toLowerCase()}?`} />
+  <CTASection
+    title={`Ready to talk about ${service.shortTitle.toLowerCase()}?`}
+    contactHref={`/contact/?interest=${service.slug}`}
+  />
 </BaseLayout>

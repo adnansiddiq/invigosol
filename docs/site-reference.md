@@ -50,11 +50,11 @@
 
 ### How to add or change a service
 1. Add or edit an entry in `src/data/services.ts`. Every field in the `Service` interface is required, including
-   `shortTitle` (menus), `faqs` and `meta`.
+   `group` (`'ai' | 'platform'`), `shortTitle` (menus), `faqs`, and `meta`.
 2. `icon` must be a key in `src/components/shared/Icon.astro`. Add the Lucide icon there if it is new.
-3. If it belongs in the "AI & automation" group on `/services`, add its slug to `aiSlugs` in
-   `src/pages/services/index.astro`. Everything else goes in "Engineering & cloud".
-4. Do **not** rename existing slugs. They are live URLs with search rankings.
+3. The navbar (`Services ▾` 2-column dropdown), Homepage (`ServicesOverview`), `/services/`, and `/services/[slug]/`
+   all derive their Core AI vs. Supporting Platform grouping directly from `service.group`.
+4. Do **not** rename existing slugs. They are live URLs registered in Google Search Console and Bing Webmaster Tools.
 
 ### How to add a product
 Add an entry to `src/data/products.ts` and put its logos in `public/images/products/`. The nav, footer and pages update

@@ -74,12 +74,8 @@ Before coding, the overhaul plan was reviewed independently by **Claude Opus** (
 
 ### Priority 1 — Quick Wins (24–72 Hours / This Week)
 - [ ] **Verify Sitemap Fetch Status (24–48h):** Check GSC (`sc-domain:invigosol.com`) and Bing Webmaster Tools (`invigosol.com/`) to confirm `sitemap-index.xml` flips from initial `Couldn't fetch` / `Processing` to **`Success`** with **24 discovered URLs**. *(If GSC still shows `Couldn't fetch` after 48h, also submit `https://invigosol.com/sitemap-0.xml` directly.)*
-- [ ] **Tighten 5 Over-Length Meta Titles & Descriptions (Non-Blocking SERP Polish):**
-  - `/` — description `197` chars → trim to `≤ 158` chars
-  - `/solutions/private-ai-on-premise/` — title `69` chars → `≤ 60`, description `176` → `≤ 158`
-  - `/solutions/managed-ai-agents/` — description `170` → `≤ 158`
-  - `/solutions/warehouse-distribution-ai/` — description `190` → `≤ 158`
-  - `/guides/on-premise-vs-managed-vs-cloud-ai/` — title `67` → `≤ 60`
+- [x] **Tighten 6 Over-Length Commercial Meta Titles & Descriptions (Completed `2026-12-30`):** Shortened `/`, `/products/bizagent/`, `/solutions/private-ai-on-premise/`, `/solutions/managed-ai-agents/`, `/solutions/warehouse-distribution-ai/`, and `/guides/on-premise-vs-managed-vs-cloud-ai/` to clean SERP lengths (50–61 char titles, 150–160 char descriptions).
+- [x] **Navigation, Business Focus & Studio 3D Visual Overhaul (Completed `2026-12-30`, Claude Opus reviewed):** Unified top nav around `AI Agents ▾` (all 3 models + Warehouse + Guide) · `Services ▾` (2 columns: Core AI vs. Supporting Platform) · `BizAgent` (direct 1-click link) · `About` · `Contact`; added collapsible accessible mobile accordions (`inert` + focus management), allowlisted `?interest=` contact pre-selection, fixed BizAgent FAQ alignment, and embedded 2 optimized Blender 3D renders via Astro `<Picture>` (13–36 KB AVIF) — Approval Gate on Homepage and Private Perimeter on `/solutions/private-ai-on-premise/`. All 24 GSC/Bing URLs preserved unchanged.
 - [ ] **Update `bizagent.pk` Footer Link:** Change `https://www.invigosol.com` to `https://invigosol.com/` in `~/work/bizagent/web/` on its next deploy (direct canonical link instead of 301 hop).
 - [ ] **Optional — Wire Formspree ID:** Once a live Formspree form ID is created, set `formspreeId` in `src/data/company.ts` (already disclosed in `privacy.astro:167`).
 

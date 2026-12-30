@@ -85,23 +85,23 @@ const serviceJsonLd = {
 ---
 
 <BaseLayout
-  title="AI Agents for Warehouses, Inventory & Distribution | InvigoSol"
-  description="Private AI agents for warehouses, wholesalers, and distributors in Pakistan and worldwide. Query live stock, parse invoices & GRNs, automate ERP workflows, and get daily owner briefings."
+  title="AI Agents for Warehouses, Stock & Distribution | InvigoSol"
+  description="Private AI agents for warehouses and distributors in Pakistan and worldwide. Query live stock, parse invoices & GRNs, automate ERP flows, and get briefings."
   canonicalPath="/solutions/warehouse-distribution-ai/"
   jsonLd={[serviceJsonLd]}
 >
   <PageHero
-    eyebrow="Industry Solution · Warehouses & Distribution"
+    eyebrow="AI Agents · Warehouses & Distribution"
     title="A private AI brain for your warehouse, stock, and operations"
     subtitle="Stop chasing managers on phone calls and digging through spreadsheets. Deploy custom AI agents — on-premise in your office or managed in a dedicated private tenant — connected directly to your inventory, invoices, and ERP."
     breadcrumbs={[
       { label: 'Home', href: '/' },
-      { label: 'Solutions', href: '/solutions/' },
+      { label: 'AI Agents', href: '/solutions/' },
       { label: 'Warehouse & Distribution AI' },
     ]}
   >
     <div class="mt-9 flex flex-col sm:flex-row gap-3">
-      <Button href="/contact/" size="lg">
+      <Button href="/contact/?interest=warehouse" size="lg">
         Book a warehouse AI consultation <ArrowRight class="h-5 w-5" />
       </Button>
       <Button href="/solutions/private-ai-on-premise/" variant="outline-white" size="lg">
@@ -212,5 +212,7 @@ const serviceJsonLd = {
   <CTASection
     title="Ready to automate your warehouse or distribution workflows?"
     subtitle="Tell us what ERP, sheets, or invoice workflows slow your team down — we will map a practical first pilot."
+    contactHref="/contact/?interest=warehouse"
+    ctaLabel="Book warehouse consultation"
   />
 </BaseLayout>

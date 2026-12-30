@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/shared/Container.astro';
 import PageHero from '../../components/shared/PageHero.astro';
@@ -6,6 +7,7 @@ import SectionHeading from '../../components/shared/SectionHeading.astro';
 import Button from '../../components/shared/Button.astro';
 import FaqSection from '../../components/shared/FaqSection.astro';
 import CTASection from '../../components/home/CTASection.astro';
+import privatePerimeterImg from '../../assets/3d/private-perimeter.png';
 import { company } from '../../data/company';
 import { ArrowRight, Server, ShieldCheck, Database, Workflow, Lock, Cpu, CheckCircle2 } from '@lucide/astro';
 
@@ -113,23 +115,23 @@ const serviceJsonLd = {
 ---
 
 <BaseLayout
-  title="Private & On-Premise AI Setup Pakistan | Local LLM Agents | InvigoSol"
-  description="Deploy a private organizational AI brain and custom AI agents on your office or warehouse server. Local open-weight LLMs, private RAG, MCP connectors, and human approval gates."
+  title="Private & On-Premise AI Setup Pakistan | InvigoSol"
+  description="Deploy a private organizational AI brain and custom agents on your office or warehouse server in Pakistan. Local open-weight LLMs, private RAG, and MCP."
   canonicalPath="/solutions/private-ai-on-premise/"
   jsonLd={[serviceJsonLd]}
 >
   <PageHero
-    eyebrow="Model 1 · Runs in your office"
+    eyebrow="AI Agents · Model 1 · Runs in your office"
     title="Private & on-premise AI brain for your organization"
     subtitle="Run custom AI agents over your company documents, stock, ERP, and operations directly on your own premises or private VPC — keeping AI processing inside your network without relying on public cloud AI."
     breadcrumbs={[
       { label: 'Home', href: '/' },
-      { label: 'Solutions', href: '/solutions/' },
+      { label: 'AI Agents', href: '/solutions/' },
       { label: 'Private / On-Premise AI' },
     ]}
   >
     <div class="mt-9 flex flex-col sm:flex-row gap-3">
-      <Button href="/contact/" size="lg">
+      <Button href="/contact/?interest=on-premise" size="lg">
         Scope your on-premise setup <ArrowRight class="h-5 w-5" />
       </Button>
       <Button href="/guides/on-premise-vs-managed-vs-cloud-ai/" variant="outline-white" size="lg">
@@ -185,7 +187,7 @@ const serviceJsonLd = {
     </Container>
   </section>
 
-  <!-- Technical Architecture -->
+  <!-- Technical Architecture + 3D Private Perimeter Visual -->
   <section class="py-20 sm:py-24 bg-neutral-50">
     <Container>
       <SectionHeading
@@ -193,7 +195,55 @@ const serviceJsonLd = {
         title="What we install and configure on your premises"
         subtitle="Built with modern, open standards so you are never locked into a single vendor."
       />
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+      <!-- 3D Perimeter Proof Card -->
+      <div class="mt-12 overflow-hidden rounded-3xl bg-ink-950 text-white border border-white/10 p-8 sm:p-10">
+        <div class="grid gap-10 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6">
+            <figure>
+              <Picture
+                src={privatePerimeterImg}
+                formats={['avif', 'webp']}
+                widths={[640, 1080, 1620]}
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                alt="3D architectural diagram of an on-premise AI server stack, AI core, and internal ERP nodes enclosed inside a protected office perimeter boundary"
+                loading="lazy"
+                class="w-full h-auto"
+              />
+            </figure>
+          </div>
+          <div class="lg:col-span-6 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-primary-400">Your Hard Network Perimeter</p>
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Inference, vector memory, and logs stay inside your office boundary
+            </h3>
+            <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+              Your local open-weight LLM server, private vector database, and internal MCP tool connectors communicate
+              over your LAN or private VPC — never sending sensitive ledgers, stock sheets, or contracts to public AI APIs.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+              <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+                <p class="font-bold text-primary-400">Local LLM Runtime</p>
+                <p class="mt-0.5 text-neutral-400">vLLM · Ollama · MLX on your server</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+                <p class="font-bold text-primary-400">Private Vector Brain</p>
+                <p class="mt-0.5 text-neutral-400">pgvector / Qdrant with RBAC</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+                <p class="font-bold text-primary-400">LAN Tool Connectors</p>
+                <p class="mt-0.5 text-neutral-400">ERP · SQL · Excel · local files</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+                <p class="font-bold text-primary-400">Optional Bridges Only</p>
+                <p class="mt-0.5 text-neutral-400">WhatsApp / email only if enabled</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {capabilities.map(({ icon: CapIcon, title, description }) => (
           <div class="rounded-2xl border border-neutral-200 bg-white p-7">
             <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
@@ -228,5 +278,7 @@ const serviceJsonLd = {
   <CTASection
     title="Planning a private AI setup for your office or warehouse?"
     subtitle="Book a free 30-minute architecture call. We will tell you honestly what hardware you need, what jobs to automate first, and how fast you can go live."
+    contactHref="/contact/?interest=on-premise"
+    ctaLabel="Scope on-premise setup"
   />
 </BaseLayout>

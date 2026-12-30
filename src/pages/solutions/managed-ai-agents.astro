@@ -108,23 +108,23 @@ const serviceJsonLd = {
 ---
 
 <BaseLayout
-  title="Managed Isolated-Tenant AI Agents & Hybrid BYOK Setup | InvigoSol"
-  description="Get a dedicated, isolated AI agent workspace hosted and managed by InvigoSol. Connect your own API keys (BYOK), automate custom business jobs, and skip server management."
+  title="Managed Isolated-Tenant AI Agents & BYOK Setup | InvigoSol"
+  description="Dedicated single-tenant AI agent workspace hosted and managed by InvigoSol. Connect your own API keys (BYOK), automate business jobs, skip server ops."
   canonicalPath="/solutions/managed-ai-agents/"
   jsonLd={[serviceJsonLd]}
 >
   <PageHero
-    eyebrow="Model 2 · We run it for you"
+    eyebrow="AI Agents · Model 2 · We run it for you"
     title="Managed isolated-tenant AI agents — zero server headaches"
     subtitle="Get the privacy of a dedicated single-tenant AI brain and custom configured business agents while InvigoSol handles provisioning, security, backups, updates, and monitoring end to end."
     breadcrumbs={[
       { label: 'Home', href: '/' },
-      { label: 'Solutions', href: '/solutions/' },
+      { label: 'AI Agents', href: '/solutions/' },
       { label: 'Managed AI Agents' },
     ]}
   >
     <div class="mt-9 flex flex-col sm:flex-row gap-3">
-      <Button href="/contact/" size="lg">
+      <Button href="/contact/?interest=managed" size="lg">
         Request a scoped pilot <ArrowRight class="h-5 w-5" />
       </Button>
       <Button href="/guides/on-premise-vs-managed-vs-cloud-ai/" variant="outline-white" size="lg">
@@ -223,5 +223,7 @@ const serviceJsonLd = {
   <CTASection
     title="Want private AI agents without managing servers?"
     subtitle="Book a consultation to scope a dedicated isolated-tenant pilot tailored to your team's workflows and tools."
+    contactHref="/contact/?interest=managed"
+    ctaLabel="Request a managed pilot"
   />
 </BaseLayout>
